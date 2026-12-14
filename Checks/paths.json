@@ -1,0 +1,390 @@
+[
+  {
+    "paper": "1.1",
+    "theorem": "MAKH.PaperOne.theorem_1_1",
+    "file": "MAKH/PaperHolder.lean",
+    "line": 69,
+    "axioms": "propext, Classical.choice, Quot.sound",
+    "sha256": "6ca286771147e64b42160d3587c2c5dbbd36a918a345bd888b73efa259131980",
+    "checked_dependencies": [
+      "MAKH.Manuscript.hessian_radius_window",
+      "MAKH.Manuscript.peak_radius_small",
+      "MAKH.Manuscript.uniform_peak_bound",
+      "MAKH.Profile.lemma_3_4_at_peaks",
+      "MAKH.Profile.scale_on_manifold",
+      "MAKH.Sharp.exact_intrinsic_atlas",
+      "MAKH.Frozen.holder_of_smooth_trace",
+      "MAKH.CTW.smooth_exists",
+      "MAKH.AH.solution_unique"
+    ],
+    "paths": {
+      "MAKH.Manuscript.hessian_radius_window": [
+        "MAKH.PaperOne.theorem_1_1",
+        "MAKH.PaperOne.holder",
+        "MAKH.Profile.uniform_trace",
+        "MAKH.Profile.uniform_smooth_estimate_exact",
+        "MAKH.Manuscript.hessian_radius_window"
+      ],
+      "MAKH.Manuscript.peak_radius_small": [
+        "MAKH.PaperOne.theorem_1_1",
+        "MAKH.PaperOne.holder",
+        "MAKH.Profile.uniform_trace",
+        "MAKH.Profile.uniform_smooth_estimate_exact",
+        "MAKH.Manuscript.uniform_peak_bound",
+        "MAKH.Manuscript.peak_radius_small"
+      ],
+      "MAKH.Manuscript.uniform_peak_bound": [
+        "MAKH.PaperOne.theorem_1_1",
+        "MAKH.PaperOne.holder",
+        "MAKH.Profile.uniform_trace",
+        "MAKH.Profile.uniform_smooth_estimate_exact",
+        "MAKH.Manuscript.uniform_peak_bound"
+      ],
+      "MAKH.Profile.lemma_3_4_at_peaks": [
+        "MAKH.PaperOne.theorem_1_1",
+        "MAKH.PaperOne.holder",
+        "MAKH.Profile.uniform_trace",
+        "MAKH.Profile.uniform_smooth_estimate_exact",
+        "MAKH.Profile.lemma_3_4_at_peaks"
+      ],
+      "MAKH.Profile.scale_on_manifold": [
+        "MAKH.PaperOne.theorem_1_1",
+        "MAKH.PaperOne.holder",
+        "MAKH.Profile.uniform_trace",
+        "MAKH.Profile.uniform_smooth_estimate_exact",
+        "MAKH.Profile.scale_on_manifold"
+      ],
+      "MAKH.Sharp.exact_intrinsic_atlas": [
+        "MAKH.PaperOne.theorem_1_1",
+        "MAKH.PaperOne.holder",
+        "MAKH.Frozen.holder_of_smooth_trace",
+        "MAKH.Sharp.exact_intrinsic_atlas"
+      ],
+      "MAKH.Frozen.holder_of_smooth_trace": [
+        "MAKH.PaperOne.theorem_1_1",
+        "MAKH.PaperOne.holder",
+        "MAKH.Frozen.holder_of_smooth_trace"
+      ],
+      "MAKH.CTW.smooth_exists": [
+        "MAKH.PaperOne.theorem_1_1",
+        "MAKH.PaperOne.holder",
+        "MAKH.CTW.smooth_exists"
+      ],
+      "MAKH.AH.solution_unique": [
+        "MAKH.PaperOne.theorem_1_1",
+        "MAKH.PaperOne.holder",
+        "MAKH.Frozen.holder_of_smooth_trace",
+        "MAKH.AH.holder_completion",
+        "MAKH.AH.solution_unique"
+      ]
+    }
+  },
+  {
+    "paper": "1.2",
+    "theorem": "MAKH.PaperOne.theorem_1_2",
+    "file": "MAKH/PaperDini.lean",
+    "line": 25,
+    "axioms": "propext, Classical.choice, Quot.sound",
+    "sha256": "eb339d4949e674e9978b8c2dd452f7b9f32aabcc8a2b8c265c86b11a32d933ce",
+    "checked_dependencies": [
+      "MAKH.Manuscript.hessian_radius_window",
+      "MAKH.Manuscript.peak_radius_small",
+      "MAKH.Manuscript.uniform_peak_bound",
+      "MAKH.Profile.lemma_3_4_at_peaks",
+      "MAKH.Profile.scale_on_manifold",
+      "MAKH.TwoPoint.dini_c1",
+      "MAKH.PaperOne.root_dini_viscosity",
+      "MAKH.CTW.smooth_exists"
+    ],
+    "paths": {
+      "MAKH.Manuscript.hessian_radius_window": [
+        "MAKH.PaperOne.theorem_1_2",
+        "MAKH.PaperOne.root_dini",
+        "MAKH.Profile.uniform_trace",
+        "MAKH.Profile.uniform_smooth_estimate_exact",
+        "MAKH.Manuscript.hessian_radius_window"
+      ],
+      "MAKH.Manuscript.peak_radius_small": [
+        "MAKH.PaperOne.theorem_1_2",
+        "MAKH.PaperOne.root_dini",
+        "MAKH.Profile.uniform_trace",
+        "MAKH.Profile.uniform_smooth_estimate_exact",
+        "MAKH.Manuscript.uniform_peak_bound",
+        "MAKH.Manuscript.peak_radius_small"
+      ],
+      "MAKH.Manuscript.uniform_peak_bound": [
+        "MAKH.PaperOne.theorem_1_2",
+        "MAKH.PaperOne.root_dini",
+        "MAKH.Profile.uniform_trace",
+        "MAKH.Profile.uniform_smooth_estimate_exact",
+        "MAKH.Manuscript.uniform_peak_bound"
+      ],
+      "MAKH.Profile.lemma_3_4_at_peaks": [
+        "MAKH.PaperOne.theorem_1_2",
+        "MAKH.PaperOne.root_dini",
+        "MAKH.Profile.uniform_trace",
+        "MAKH.Profile.uniform_smooth_estimate_exact",
+        "MAKH.Profile.lemma_3_4_at_peaks"
+      ],
+      "MAKH.Profile.scale_on_manifold": [
+        "MAKH.PaperOne.theorem_1_2",
+        "MAKH.PaperOne.root_dini",
+        "MAKH.Profile.uniform_trace",
+        "MAKH.Profile.uniform_smooth_estimate_exact",
+        "MAKH.Profile.scale_on_manifold"
+      ],
+      "MAKH.TwoPoint.dini_c1": [
+        "MAKH.PaperOne.theorem_1_2",
+        "MAKH.TwoPoint.dini_c1"
+      ],
+      "MAKH.PaperOne.root_dini_viscosity": [
+        "MAKH.PaperOne.theorem_1_2",
+        "MAKH.PaperOne.root_dini_viscosity"
+      ],
+      "MAKH.CTW.smooth_exists": [
+        "MAKH.PaperOne.theorem_1_2",
+        "MAKH.PaperOne.root_dini",
+        "MAKH.CTW.smooth_exists"
+      ]
+    }
+  },
+  {
+    "paper": "1.2, chart",
+    "theorem": "MAKH.PaperOne.root_dini_chart_modulus",
+    "file": "MAKH/MainDiniChart.lean",
+    "line": 158,
+    "axioms": "propext, Classical.choice, Quot.sound",
+    "sha256": "d2663f5c2d37c83efd53b067345d41aba5781009fa15af69251b213ad18dd17c",
+    "checked_dependencies": [
+      "MAKH.PaperOne.root_dini_pullback_modulus",
+      "MAKH.Profile.uniform_smooth_estimate_exact"
+    ],
+    "paths": {
+      "MAKH.PaperOne.root_dini_pullback_modulus": [
+        "MAKH.PaperOne.root_dini_chart_modulus",
+        "MAKH.PaperOne.root_dini_pullback_modulus"
+      ],
+      "MAKH.Profile.uniform_smooth_estimate_exact": [
+        "MAKH.PaperOne.root_dini_chart_modulus",
+        "MAKH.PaperOne.root_dini_pullback_modulus",
+        "MAKH.Profile.uniform_trace",
+        "MAKH.Profile.uniform_smooth_estimate_exact"
+      ]
+    }
+  },
+  {
+    "paper": "1.3(1), trace",
+    "theorem": "MAKH.PaperOne.trace_iff_mixed_power",
+    "file": "MAKH/PaperTrace.lean",
+    "line": 26,
+    "axioms": "propext, Classical.choice, Quot.sound",
+    "sha256": "e32b309006c01e2693c05a2f3db12f4f0ce483f5253919dc4f2a61b8bc547489",
+    "checked_dependencies": [
+      "MAKH.CTW.LogVariation.to_wedge",
+      "MAKH.TwoPoint.trace_exists"
+    ],
+    "paths": {
+      "MAKH.CTW.LogVariation.to_wedge": [
+        "MAKH.PaperOne.trace_iff_mixed_power",
+        "MAKH.CTW.LogVariation.to_wedge"
+      ],
+      "MAKH.TwoPoint.trace_exists": [
+        "MAKH.PaperOne.trace_iff_mixed_power",
+        "MAKH.TwoPoint.trace_exists"
+      ]
+    }
+  },
+  {
+    "paper": "1.3(1)",
+    "theorem": "MAKH.PaperOne.theorem_1_3_prescribed_trace",
+    "file": "MAKH/PaperTrace.lean",
+    "line": 52,
+    "axioms": "propext, Classical.choice, Quot.sound",
+    "sha256": "e32b309006c01e2693c05a2f3db12f4f0ce483f5253919dc4f2a61b8bc547489",
+    "checked_dependencies": [
+      "MAKH.TraceForward.global_forward",
+      "MAKH.TraceForward.pullback_modulus",
+      "MAKH.ViscIsometry.frozen_pde",
+      "MAKH.Frozen.classical_ek_full"
+    ],
+    "paths": {
+      "MAKH.TraceForward.global_forward": [
+        "MAKH.PaperOne.theorem_1_3_prescribed_trace",
+        "MAKH.TwoPoint.lemma_4_1",
+        "MAKH.TraceForward.global_forward"
+      ],
+      "MAKH.TraceForward.pullback_modulus": [
+        "MAKH.PaperOne.theorem_1_3_prescribed_trace",
+        "MAKH.TraceForward.pullback_modulus"
+      ],
+      "MAKH.ViscIsometry.frozen_pde": [
+        "MAKH.PaperOne.theorem_1_3_prescribed_trace",
+        "MAKH.TraceForward.pullback_modulus",
+        "MAKH.TraceForward.forward",
+        "MAKH.TraceForward.local_forward",
+        "MAKH.Frozen.local_chain",
+        "MAKH.ViscIsometry.frozen_pde"
+      ],
+      "MAKH.Frozen.classical_ek_full": [
+        "MAKH.PaperOne.theorem_1_3_prescribed_trace",
+        "MAKH.TraceForward.pullback_modulus",
+        "MAKH.TraceForward.forward",
+        "MAKH.TraceForward.local_forward",
+        "MAKH.Frozen.local_chain",
+        "MAKH.ViscIsometry.frozen_pde",
+        "MAKH.ViscIsometry.classical_ek_open",
+        "MAKH.Frozen.classical_ek_full"
+      ]
+    }
+  },
+  {
+    "paper": "1.3(2)",
+    "theorem": "MAKH.Flat.prescribed_trace_operator_iff",
+    "file": "MAKH/TorusOperator.lean",
+    "line": 97,
+    "axioms": "propext, Classical.choice, Quot.sound",
+    "sha256": "499a4d80b79a22c0fa294acdcf4b725bca7f98ee6d03605e8386c463ec71196b",
+    "checked_dependencies": [
+      "MAKH.Flat.prescribed_trace_no_data_smooth_iff",
+      "MAKH.Flat.torus_operator_bounds"
+    ],
+    "paths": {
+      "MAKH.Flat.prescribed_trace_no_data_smooth_iff": [
+        "MAKH.Flat.prescribed_trace_operator_iff",
+        "MAKH.Flat.prescribed_trace_no_data_smooth_iff"
+      ],
+      "MAKH.Flat.torus_operator_bounds": [
+        "MAKH.Flat.prescribed_trace_operator_iff",
+        "MAKH.Flat.torus_operator_bounds"
+      ]
+    }
+  },
+  {
+    "paper": "1.3(2), sequence",
+    "theorem": "MAKH.Flat.torus_controlled_operator",
+    "file": "MAKH/TorusOperator.lean",
+    "line": 122,
+    "axioms": "propext, Classical.choice, Quot.sound",
+    "sha256": "499a4d80b79a22c0fa294acdcf4b725bca7f98ee6d03605e8386c463ec71196b",
+    "checked_dependencies": [
+      "MAKH.Flat.torus_controlled",
+      "MAKH.Flat.torus_operator_pointwise"
+    ],
+    "paths": {
+      "MAKH.Flat.torus_controlled": [
+        "MAKH.Flat.torus_controlled_operator",
+        "MAKH.Flat.torus_controlled"
+      ],
+      "MAKH.Flat.torus_operator_pointwise": [
+        "MAKH.Flat.torus_controlled_operator",
+        "MAKH.Flat.torus_operator_bounds",
+        "MAKH.Flat.torus_operator_pointwise"
+      ]
+    }
+  },
+  {
+    "paper": "4.6",
+    "theorem": "MAKH.Profile.uniform_smooth_estimate_exact",
+    "file": "MAKH/AccelExact.lean",
+    "line": 39,
+    "axioms": "propext, Classical.choice, Quot.sound",
+    "sha256": "7c83e2d6b6639d997170315c5f4b070d47ab3aec861b3b22976c35bd1ca4554a",
+    "checked_dependencies": [
+      "MAKH.Manuscript.hessian_radius_window",
+      "MAKH.Manuscript.peak_radius_small",
+      "MAKH.Manuscript.uniform_peak_bound",
+      "MAKH.Profile.lemma_3_4_at_peaks",
+      "MAKH.Profile.scale_on_manifold"
+    ],
+    "paths": {
+      "MAKH.Manuscript.hessian_radius_window": [
+        "MAKH.Profile.uniform_smooth_estimate_exact",
+        "MAKH.Manuscript.hessian_radius_window"
+      ],
+      "MAKH.Manuscript.peak_radius_small": [
+        "MAKH.Profile.uniform_smooth_estimate_exact",
+        "MAKH.Manuscript.uniform_peak_bound",
+        "MAKH.Manuscript.peak_radius_small"
+      ],
+      "MAKH.Manuscript.uniform_peak_bound": [
+        "MAKH.Profile.uniform_smooth_estimate_exact",
+        "MAKH.Manuscript.uniform_peak_bound"
+      ],
+      "MAKH.Profile.lemma_3_4_at_peaks": [
+        "MAKH.Profile.uniform_smooth_estimate_exact",
+        "MAKH.Profile.lemma_3_4_at_peaks"
+      ],
+      "MAKH.Profile.scale_on_manifold": [
+        "MAKH.Profile.uniform_smooth_estimate_exact",
+        "MAKH.Profile.scale_on_manifold"
+      ]
+    }
+  },
+  {
+    "paper": "6.2",
+    "theorem": "MAKH.PaperOne.root_dini_viscosity",
+    "file": "MAKH/ViscFromAHDini.lean",
+    "line": 25,
+    "axioms": "propext, Classical.choice, Quot.sound",
+    "sha256": "985ae3335261d0cc330b124a705903d9c6a723449782a9c1ec1be4267cd23953",
+    "checked_dependencies": [
+      "MAKH.AH.solution_unique"
+    ],
+    "paths": {
+      "MAKH.AH.solution_unique": [
+        "MAKH.PaperOne.root_dini_viscosity",
+        "MAKH.PaperOne.root_dini",
+        "MAKH.Frozen.root_dini_uniform",
+        "MAKH.Frozen.root_dini_bound",
+        "MAKH.Frozen.root_dini_of_smooth_trace",
+        "MAKH.AH.root_dini_completion",
+        "MAKH.AH.solution_unique"
+      ]
+    }
+  },
+  {
+    "paper": "6.3, Dini",
+    "theorem": "MAKH.PaperOne.kahler_cover",
+    "file": "MAKH/OneChart.lean",
+    "line": 351,
+    "axioms": "propext, Classical.choice, Quot.sound",
+    "sha256": "696b38f890cfa9eddde05792a6e5ac2c8c2e1163ea0c87678f1c051d4459245e",
+    "checked_dependencies": [
+      "MAKH.PaperOne.kahler_cover_identify"
+    ],
+    "paths": {
+      "MAKH.PaperOne.kahler_cover_identify": [
+        "MAKH.PaperOne.kahler_cover",
+        "MAKH.PaperOne.kahler_cover_identify"
+      ]
+    }
+  },
+  {
+    "paper": "6.3, mean",
+    "theorem": "MAKH.PaperOne.kahler_cover_holder_mean",
+    "file": "MAKH/OneChart.lean",
+    "line": 506,
+    "axioms": "propext, Classical.choice, Quot.sound",
+    "sha256": "696b38f890cfa9eddde05792a6e5ac2c8c2e1163ea0c87678f1c051d4459245e",
+    "checked_dependencies": [
+      "MAKH.PaperOne.BoundedLineCover.translate",
+      "MAKH.PaperOne.kahler_cover_holder",
+      "MAKH.AH.solution_mean_estimates"
+    ],
+    "paths": {
+      "MAKH.PaperOne.BoundedLineCover.translate": [
+        "MAKH.PaperOne.kahler_cover_holder_mean",
+        "MAKH.PaperOne.BoundedLineCover.normalize",
+        "MAKH.PaperOne.BoundedLineCover.translate"
+      ],
+      "MAKH.PaperOne.kahler_cover_holder": [
+        "MAKH.PaperOne.kahler_cover_holder_mean",
+        "MAKH.PaperOne.kahler_cover_holder"
+      ],
+      "MAKH.AH.solution_mean_estimates": [
+        "MAKH.PaperOne.kahler_cover_holder_mean",
+        "MAKH.AH.solution_mean_estimates"
+      ]
+    }
+  }
+]

@@ -1,0 +1,2 @@
+OriginalHolder passed with Lean 4.36.0 (exit code 0)
+'MAKH.PaperOne.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]

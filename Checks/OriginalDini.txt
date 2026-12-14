@@ -1,0 +1,3 @@
+OriginalDini passed with Lean 4.36.0 (exit code 0)
+'MAKH.PaperOne.root_dini_chart_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAKH.PaperOne.theorem_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]

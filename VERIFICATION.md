@@ -46,6 +46,7 @@ In the Kähler case, [BoundedLineCover](MAKH/OneChart.lean) requires a suitable 
 | Check | Result |
 |---|---|
 | Lean 4.36.0 | `lake build --wfail`, `lake test --wfail` and `lake test` passed. The project has 895 proof modules plus the import root and 444 test modules plus their root. |
+| [Supplementary calculations](SectionChecks/README.md) | 64 scalar checks in four independent files passed with warnings treated as errors. They are counted separately from the MAKH declarations and kernel replay below. |
 | Statement checks | Both expanded equations and the tests for the prescribed trace, the torus, the radius and the centered Kähler potential passed. |
 | Formal dependencies | 11 entry points and 39 required paths checked. |
 | Project declarations | 7,680 entries including 3,310 public source, 1,683 private source and 2,687 generated entries. `assert_no_sorry` and `#print axioms` checked 5,301 publicly named constants. |
@@ -58,11 +59,14 @@ The packages are pinned by [lake-manifest.json](lake-manifest.json). The generat
 
 [The kernel driver](scripts/ReplayProject.lean) starts with the external dependencies and replays project modules in dependency order. It checks duplicate theorem types and replays the proofs under fresh names. The sole skipped runtime helper, `MAKH.KahlerMass.primitive._unsafe_rec`, is generated for [primitive](MAKH/KahlerMassTransgression.lean). The mathematical definition and all project theorems are included. External libraries are imported into the initial environment for this replay.
 
+[Verification records](Checks/README.md) include the selected axiom reports and paths for these sources. The four supplementary files use the numbering of the revised paper. Their hypotheses specify the input for each calculation.
+
 ## Reproduction
 
 Use Lean 4.36.0, Python 3.10 or newer and GNU sha256sum. From the Lean project directory run
 
 ~~~sh
+python3 scripts/check_sections.py
 lake exe cache get
 lake build --wfail
 lake build +TauCeti.Geometry.Manifold.Riemannian.Geodesic.Exponential.Variation --wfail

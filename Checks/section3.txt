@@ -1,0 +1,8 @@
+'SectionThree.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SectionThree.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SectionThree.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SectionThree.absorptionRemainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SectionThree.squareCompletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SectionThree.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SectionThree.costDefect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SectionThree.radialPairing' depends on axioms: [propext, Classical.choice, Quot.sound]

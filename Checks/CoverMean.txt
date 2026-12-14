@@ -1,0 +1,4 @@
+CoverMean passed with Lean 4.36.0 (exit code 0)
+'MAKH.PaperOne.BoundedLineCover.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAKH.PaperOne.BoundedLineCover.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAKH.PaperOne.kahler_cover_holder_mean' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -13,6 +13,12 @@ See the [verification report](VERIFICATION.md) for the current numbering, the co
 | §4.6 | [Quantitative scale bound](MAKH/PeakRadius.lean) and [application](MAKH/AccelExact.lean) | [Averaged inequality](Tests/PeakRadius.lean) |
 | 6.3 | [Local Kähler potentials](MAKH/OneChart.lean) | [Mean normalization](Tests/CoverMean.lean) |
 
+## Supplement to the revised paper
+
+The repository contains 2,352 Lean files. The main project, tests, scripts and vendored sources account for 2,348. Four [standalone files](SectionChecks/README.md) check 64 scalar identities and inequalities associated with Sections 3–6. Each file imports only Lean.
+
+Run `python3 scripts/check_sections.py` to check all four files without building the main project. The [verification records](Checks/README.md) include the axiom reports and the dependency paths for the revised statements.
+
 ## Earlier v6 numbering
 
 The next table retains the statement numbers of the original formalization.
@@ -40,6 +46,7 @@ The proofs use [viscosity interior regularity](MAKH/ViscEK.lean), [the a priori 
 Use the pinned toolchain and dependencies. The audit scripts use Python 3.10 or later and GNU sha256sum. The first run needs network access for package sources and the Mathlib cache.
 
 ```sh
+python3 scripts/check_sections.py
 lake exe cache get
 lake build --wfail
 lake build +TauCeti.Geometry.Manifold.Riemannian.Geodesic.Exponential.Variation --wfail
