@@ -1,0 +1,10 @@
+.lake/
+audit/
+*.tex
+*.pdf
+*.synctex*
+*.aux
+*.log
+*.zip
+.DS_Store
+__pycache__/
