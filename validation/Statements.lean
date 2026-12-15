@@ -338,3 +338,47 @@ assert_no_sorry MAKH.BT.Radial.Kernel.decreases
 #check MAKH.BT.Radial.Kernel.radial_product
 assert_no_sorry MAKH.BT.Radial.Kernel.radial_product
 #print axioms MAKH.BT.Radial.Kernel.radial_product
+
+-- Further checks for the 62-page manuscript
+#check MAKH.Numbered.dyadic_dini_iff
+assert_no_sorry MAKH.Numbered.dyadic_dini_iff
+#print axioms MAKH.Numbered.dyadic_dini_iff
+#check MAKH.Numbered.dyadic_dini_bounds
+assert_no_sorry MAKH.Numbered.dyadic_dini_bounds
+#print axioms MAKH.Numbered.dyadic_dini_bounds
+#check MAKH.Numbered.no_solution_without_normalization
+assert_no_sorry MAKH.Numbered.no_solution_without_normalization
+#print axioms MAKH.Numbered.no_solution_without_normalization
+#check MAKH.CTW.normalize_equation_two
+assert_no_sorry MAKH.CTW.normalize_equation_two
+#print axioms MAKH.CTW.normalize_equation_two
+#check MAKH.SpectralCutoff.exists_operator
+assert_no_sorry MAKH.SpectralCutoff.exists_operator
+#print axioms MAKH.SpectralCutoff.exists_operator
+#check MAKH.SpectralCutoff.exists_cutoff
+assert_no_sorry MAKH.SpectralCutoff.exists_cutoff
+#print axioms MAKH.SpectralCutoff.exists_cutoff
+#check MAKH.SpectralCutoff.elliptic
+assert_no_sorry MAKH.SpectralCutoff.elliptic
+#print axioms MAKH.SpectralCutoff.elliptic
+#check MAKH.SpectralCutoff.first
+assert_no_sorry MAKH.SpectralCutoff.first
+#print axioms MAKH.SpectralCutoff.first
+#check MAKH.SpectralCutoff.second_trace
+assert_no_sorry MAKH.SpectralCutoff.second_trace
+#print axioms MAKH.SpectralCutoff.second_trace
+#check MAKH.TraceForward.gradient_of_prescribed_trace
+assert_no_sorry MAKH.TraceForward.gradient_of_prescribed_trace
+#print axioms MAKH.TraceForward.gradient_of_prescribed_trace
+#check MAKH.TraceForward.local_forward
+assert_no_sorry MAKH.TraceForward.local_forward
+#print axioms MAKH.TraceForward.local_forward
+#check MAKH.TraceForward.pullback_modulus
+assert_no_sorry MAKH.TraceForward.pullback_modulus
+#print axioms MAKH.TraceForward.pullback_modulus
+#check MAKH.KahlerMass.normalized_volume_exists
+assert_no_sorry MAKH.KahlerMass.normalized_volume_exists
+#print axioms MAKH.KahlerMass.normalized_volume_exists
+#check MAKH.PaperOne.corollary_7_3_geometric_mean
+assert_no_sorry MAKH.PaperOne.corollary_7_3_geometric_mean
+#print axioms MAKH.PaperOne.corollary_7_3_geometric_mean

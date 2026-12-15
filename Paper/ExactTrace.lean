@@ -1,10 +1,12 @@
 module
 public import MAKH.TraceForwardLocal
 public import Paper.ExactFrozen
+public import Paper.TraceOnlyGradient
 /-! Section 6.1. At each centre the fixed chart frame contributes a
 constant to the logarithm of the density. Restoring this constant gives a
 concave operator with the Riemannian volume normalization. All geometric
-bounds precede the solution, centre, matrix increment and radius. -/
+bounds precede the modulus, solution, centre, matrix increment and radius.
+No Dini integral is needed for the freezing estimate. -/
 @[expose] public section
 
 noncomputable section
@@ -33,16 +35,14 @@ set_option maxHeartbeats 6400000 in
 theorem frozen_operator_on_manifold (hd : finrank ℝ V = 2*n) (hn : 0 < n)
     (hJ : IsComplexField J) (hw : IsPositiveForm J ωg) (hχ : IsPositiveForm J χ)
     (hg : ∀ p (X Y : TangentSpace I₀ p), ωg p X (J p Y) = inner ℝ X Y)
-    (R A T : ℝ) (Ω : ℝ → ℝ) (hi : DiniAt Ω R 1)
-    (hR : 0 < R) (hR' : R ≤ 1) (hm : MonotoneOn Ω (Icc 0 R))
-    (hnn : ∀ t ∈ Icc 0 R, 0 ≤ Ω t) (hΩ : Tendsto Ω (𝓝[>] 0) (𝓝 0))
+    (R A T : ℝ) (hR : 0 < R)
     (p : M) (a : V) (ha : a ∈ (extChartAt I₀ p).target) (e : OrthonormalBasis (Fin (2*n)) ℝ V) :
     ∃ (G₀ : M → ℝ) (U : Set V) (s Λ κ η Cfr : ℝ),
     (∀ z, realWedge (atCenter ωg z) (center_skew hw z) ^ n =
       Real.exp (G₀ z) • realWedge (atCenter χ z) (center_skew hχ z) ^ n) ∧
     U ∈ 𝓝 a ∧ 0 < s ∧ s ≤ 1 ∧ 0 < Λ ∧ Λ*s ≤ R ∧
     0 < κ ∧ κ < 1 ∧ 0 < η ∧ η < 1 ∧ 1 ≤ Cfr ∧
-    ∀ (φ F : M → ℝ) (b : ℝ) (τ : M → ℝ),
+    ∀ (Ω : ℝ → ℝ) (φ F : M → ℝ) (b : ℝ) (τ : M → ℝ),
       solution n hw hχ φ F b → ContMDiff I₀ 𝓘(ℝ) ∞ φ → (∀ x, |F x| ≤ A) →
       IsDataModulus F Ω R → TraceDensity n hw hχ φ τ → (⨆ x, τ x) ≤ T →
       ∀ x ∈ U,
@@ -59,9 +59,7 @@ theorem frozen_operator_on_manifold (hd : finrank ℝ V = 2*n) (hn : 0 < n)
       ∀ t ∈ Ioc 0 s, sSup ((fun z => |op₀ (N z)-ℓ|) '' ball x t) ≤
         Cfr*(Ω (Λ*t)+(1+hessianSup (E:=V) φ)*t) := by
   obtain ⟨G₀,hG₀⟩ := (background_ratio hd hJ hw hχ).exists
-  have hnn' : ∀ t ∈ Ioc 0 R, 0 ≤ Ω t := fun _ ht ↦ hnn _ (Ioc_subset_Icc_self ht)
-  obtain ⟨G,hG,hgrad⟩ :=
-    (global_estimates hd hn hJ hw hχ hg hR hR' (hm.mono Ioc_subset_Icc_self) hnn' hΩ A).2 hi
+  obtain ⟨G,hG,hgrad⟩ := gradient_of_prescribed_trace hd hJ hw hχ hg A T
   have : NeZero (finrank ℝ V) := ⟨by rw [hd]; positivity⟩
   let T' := max 1 T
   have hT : 0 < T' := lt_max_of_lt_left zero_lt_one
@@ -101,7 +99,9 @@ theorem frozen_operator_on_manifold (hd : finrank ℝ V = 2*n) (hn : 0 < n)
   let Cfr := max 1 (C₁ + L₀ * (C₁ + C₁*C₁))
   refine ⟨G₀,U,s,Λ,κ,η,Cfr,hG₀,closedBall_mem_nhds a hs,hs,hs₁,hΛ,hsR,hκ,hκ₁,hη,hη₁,
     le_max_left _ _,?_⟩
-  intro φ F b τ hsol hφ hF hmod ht hτ
+  intro Ω φ F b τ hsol hφ hF hmod ht hτ
+  have hm := hmod.2.2.2.1
+  have hnn := hmod.2.2.1
   let u := localPotential V φ p
   let E := fun z ↦ D z + L z (fderiv ℝ u z)
   let H := hessianSup (E:=V) φ
@@ -110,7 +110,7 @@ theorem frozen_operator_on_manifold (hd : finrank ℝ V = 2*n) (hn : 0 < n)
     have hx := hsub hz
     have hsm := (contMDiffWithinAt_extChartAt_symm_range (n := ∞) p hx).contMDiffAt (by simp [mfld_simps])
     exact ((hφ _).comp z hsm).contDiffAt.of_le (by simp)
-  have hd' := hcomp φ hφ (hgrad φ F b hsol hF hmod).2
+  have hd' := hcomp φ hφ (hgrad φ F b τ hsol hφ hF ht hτ)
   obtain ⟨hE,hEl,hN⟩ := hcoeff u H hH hu (fun z hz ↦ (hd' z hz).1)
     (fun z hz ↦ (hd' z hz).2.1)
   have he := heq φ F b τ hsol hF ht

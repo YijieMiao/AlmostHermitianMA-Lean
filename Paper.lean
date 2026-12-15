@@ -43,3 +43,7 @@ public import Paper.ExactSmooth
 public import Paper.MeanLimit
 public import Paper.MeanLocal
 public import Paper.MeanProduct
+public import Paper.DyadicBounds
+public import Paper.GeometricMean
+public import Paper.TraceOnlyGradient
+public import Paper.SpectralCutoff

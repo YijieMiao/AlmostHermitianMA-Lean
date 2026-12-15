@@ -326,6 +326,7 @@ import Tests.OrbitTransport
 import Tests.OrbitTransportApplication
 import Tests.OrbitTransportControl
 import Tests.OrbitTransportPull
+import Tests.OrdinaryDiniViscosity
 import Tests.Paired
 import Tests.PaperDini
 import Tests.PaperHolder

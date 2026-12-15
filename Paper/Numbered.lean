@@ -4,6 +4,7 @@ public import Paper.EffectiveC1
 public import MAKH.PaperHolder
 public import MAKH.PaperTrace
 public import MAKH.TorusOperator
+public import MAKH.CTWLowerNormalize
 
 /-! Main results in the numbering of the eight-section manuscript.
 The ordinary Dini condition is displayed as integrability on (0,r₀].
@@ -54,10 +55,26 @@ theorem theorem_1_1 (hd : Module.finrank ℝ V = 2*n) (hn : 2 ≤ n)
           ‖Jet.d2 (u ∘ e.symm) x - Jet.d2 (u ∘ e.symm) y‖ ≤ m (dist x y) :=
   AB.Front.theorem_A_compactness hd (by omega) hJ hw hχ hg hA hR hΩ hnn (dini_one.mpr hi)
 
+omit [IsContMDiffRiemannianBundle 𝓘(ℝ,V) ∞ V (fun x : M ↦ TangentSpace 𝓘(ℝ,V) x)]
+  [IsRiemannianManifold 𝓘(ℝ,V) M] in
+/-- Removing a constant preserves the equation. Thus exclusion of normalized
+solutions also excludes every classical candidate, for every constant b. -/
+theorem no_solution_without_normalization
+    (hd : Module.finrank ℝ V = 2*n) (hJ : IsComplexField J)
+    (hw : IsPositiveForm J ωg) (hχ : IsPositiveForm J χ) {F : M → ℝ}
+    (hne : ¬ ∃ v c, solution n hw hχ v F c) :
+    ¬ ∃ (v : M → ℝ) (c : ℝ), ContMDiff I₀ 𝓘(ℝ) 2 v ∧
+      ∀ p, realWedge (potentialForm v (inFrame J) (atCenter ωg) p)
+        (potentialForm_skew v _ _ p (center_skew hw p)) ^ n =
+        Real.exp (F p + c) • realWedge (atCenter χ p) (center_skew hχ p) ^ n := by
+  rintro ⟨v,c,hv,he⟩
+  obtain ⟨a,_,hs⟩ := CTW.normalize_equation_two hd hJ hw hχ hv he
+  exact hne ⟨fun p => v p - a,c,hs⟩
+
 /-- All three characterizations on the given manifold. A single sequence
 at each prescribed centre gives the trace divergence, the uniform C¹
 bound, uniform convergence of the data and failure of classical solvability
-for the limiting datum. -/
+for the limiting datum, even without supremum normalization. -/
 theorem theorem_1_2
     (hd : Module.finrank ℝ V = 2*n) (hn : 2 ≤ n)
     (hJ : IsComplexField J) (hw : IsPositiveForm J ωg) (hχ : IsPositiveForm J χ)
@@ -80,14 +97,19 @@ theorem theorem_1_2
       (∀ i, (⨆ x, |U i x|) + (⨆ x, ‖mfderiv I₀ 𝓘(ℝ) (U i) x‖) ≤ H) ∧
       TendstoUniformly A F atTop ∧ (∀ x, |F x| ≤ K) ∧ IsDataModulus F Ω r₀ ∧
       Tendsto (fun i => τ i o) atTop atTop ∧
-      ¬ ∃ v c, solution n hw hχ v F c) := by
+      (¬ ∃ v c, solution n hw hχ v F c) ∧
+      ¬ ∃ (v : M → ℝ) (c : ℝ), ContMDiff I₀ 𝓘(ℝ) 2 v ∧
+        ∀ p, realWedge (potentialForm v (inFrame J) (atCenter ωg) p)
+          (potentialForm_skew v _ _ p (center_skew hw p)) ^ n =
+          Real.exp (F p + c) • realWedge (atCenter χ p) (center_skew hχ p) ^ n) := by
   obtain ⟨h₁,h₂,h₃,_⟩ := AB.Front.theorem_B_compactness hd hn hJ hw hχ hg hK hr hm hc hz hΩ
   refine ⟨dini_one.symm.trans h₁,dini_one.symm.trans h₂,dini_one.symm.trans h₃,?_⟩
   intro hbad o
   obtain ⟨U,A,b,τ,F,H,_,hU,hH,hu,hF,hmod,hdiv,_,_,hne⟩ :=
     AB.theorem_B_nonDini_at_center hd hn hJ hw hχ hg hK hr hm hc hz hΩ
       (fun h => hbad (dini_one.mp h)) o
-  refine ⟨U,A,b,τ,F,H+H,?_,?_,hu,hF,hmod,hdiv,hne⟩
+  refine ⟨U,A,b,τ,F,H+H,?_,?_,hu,hF,hmod,hdiv,hne,
+    no_solution_without_normalization hd hJ hw hχ hne⟩
   · intro i
     obtain ⟨⟨h₀,h₁,h₂,h₃,h₄⟩,h₅⟩ := hU i
     exact ⟨h₀,h₁,h₂,h₃,h₄,h₅⟩
