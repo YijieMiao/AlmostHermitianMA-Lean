@@ -1,0 +1,41 @@
+Ordinary Dini extension, 15 December 2026
+Lean 4.36.0. The original MAKH sources are unchanged from fef60f4.
+The geometric comparison and cutoff hypotheses are still required.
+
+lake build --wfail     PASS
+lake test --wfail      PASS (existing test suite)
+python3 scripts/check_sections.py
+Section 3: 8 checks passed
+Section 4: 16 checks passed
+Section 5: 20 checks passed
+Section 6: 20 checks passed
+All 64 scalar checks passed.
+
+python3 scripts/check_endpoint.py
+441 declarations in 17 modules including the root
+Axioms: ['Classical.choice', 'Quot.sound', 'propext']
+MAKH.AB.theorem_A_of_comparison ['Classical.choice', 'Quot.sound', 'propext']
+MAKH.ABSharp.limiting_obstruction ['Classical.choice', 'Quot.sound', 'propext']
+MAKH.ABSharp.trace_hessian_diverge ['Classical.choice', 'Quot.sound', 'propext']
+MAKH.AB.theorem_B_of_comparison_and_cutoffs ['Classical.choice', 'Quot.sound', 'propext']
+Accepted 17 modules including the root, 441 declarations
+
+replayed DiniEndpoint.ABAbsorption 4
+replayed DiniEndpoint.ABIteration 17
+replayed DiniEndpoint.ABComparison 118
+replayed DiniEndpoint.ABCompletion 10
+replayed DiniEndpoint.ABFirst 4
+replayed DiniEndpoint.ABLast 16
+replayed DiniEndpoint.ABDyadic 25
+replayed DiniEndpoint.ABManifold 22
+replayed DiniEndpoint.ABSharp 12
+replayed DiniEndpoint.ABSharpScales 29
+replayed DiniEndpoint.ABSharpSeries 25
+replayed DiniEndpoint.ABSharpTrace 10
+replayed DiniEndpoint.ABCriterion 51
+replayed DiniEndpoint.ABEffective 26
+replayed DiniEndpoint.ABScaleFacts 26
+replayed DiniEndpoint.ABWeights 46
+replayed DiniEndpoint 0
+Repeated theorem proofs rechecked under fresh names 0
+Accepted 17 modules including the root, 441 declarations

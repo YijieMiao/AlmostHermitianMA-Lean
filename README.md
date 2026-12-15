@@ -2,7 +2,13 @@
 
 Lean 4.36.0 formalization of the almost Hermitian Monge–Ampère estimates. The entry `MAKH` contains the main estimates. The entry `MAKH.OneChart` adds the local formulation for bounded Kähler potentials.
 
-See the [verification report](VERIFICATION.md) for the current numbering, the complete theorem statements and the scope of the checks.
+## Ordinary Dini data
+
+The [DiniEndpoint library](DiniEndpoint/README.md) contains **partial formal proofs of Theorems A and B**. Its two main results are conditional on specific geometric constructions. The smooth auxiliary equations and their contact estimates remain to be realized in [SmoothComparison](DiniEndpoint/ABManifold.lean). The local non-Dini sequence still needs to be constructed in [Cutoffs](DiniEndpoint/ABCriterion.lean). The [verification record](Checks/DiniEndpoint.txt) covers the new library separately.
+
+## Estimates in the preceding manuscript
+
+The [verification report](VERIFICATION.md) describes the earlier numbering and hypotheses. The unconditional Hessian estimate in that version uses the square-root Dini condition, or ordinary Dini continuity together with a trace cap.
 
 | Revised paper | Proof | Check |
 |---|---|---|
@@ -15,7 +21,7 @@ See the [verification report](VERIFICATION.md) for the current numbering, the co
 
 ## Supplement to the revised paper
 
-The repository contains 2,352 Lean files. The main project, tests, scripts and vendored sources account for 2,348. Four [standalone files](SectionChecks/README.md) check 64 scalar identities and inequalities associated with Sections 3–6. Each file imports only Lean.
+The [preceding snapshot](https://github.com/YijieMiao/AlmostHermitianMA-Lean/tree/fef60f4d66446c7a1f0b641daa517d9f25615267) contains 2,352 Lean files. The main project, tests, scripts and vendored sources account for 2,348. Four [standalone files](SectionChecks/README.md) check 64 scalar identities and inequalities associated with Sections 3–6. Each file imports only Lean.
 
 Run `python3 scripts/check_sections.py` to check all four files without building the main project. The [verification records](Checks/README.md) include the axiom reports and the dependency paths for the revised statements.
 
@@ -50,6 +56,7 @@ python3 scripts/check_sections.py
 lake exe cache get
 lake build --wfail
 lake build +TauCeti.Geometry.Manifold.Riemannian.Geodesic.Exponential.Variation --wfail
+python3 scripts/check_endpoint.py
 python3 scripts/check_axioms.py
 python3 scripts/check_manuscript.py
 lake test --wfail

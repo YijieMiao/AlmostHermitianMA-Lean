@@ -1,6 +1,6 @@
 name = "MAKH"
 version = "0.1.0"
-defaultTargets = ["MAKH"]
+defaultTargets = ["MAKH", "DiniEndpoint"]
 testDriver = "Tests"
 
 [leanOptions]
@@ -14,6 +14,10 @@ rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 [[lean_lib]]
 name = "MAKH"
 globs = ["MAKH.*"]
+
+[[lean_lib]]
+name = "DiniEndpoint"
+globs = ["DiniEndpoint.*"]
 
 [[lean_lib]]
 name = "Tests"
