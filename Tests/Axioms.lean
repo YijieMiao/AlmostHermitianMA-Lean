@@ -4163,6 +4163,8 @@ assert_no_sorry MAKH.KahlerMass.wedgePow_first
 #print axioms MAKH.KahlerMass.wedgePow_first
 assert_no_sorry MAKH.KahlerMass.primitive
 #print axioms MAKH.KahlerMass.primitive
+assert_no_sorry MAKH.KahlerMass.primitive_succ
+#print axioms MAKH.KahlerMass.primitive_succ
 assert_no_sorry MAKH.KahlerMass.wedge_closed_right
 #print axioms MAKH.KahlerMass.wedge_closed_right
 assert_no_sorry MAKH.KahlerMass.closed_power
@@ -10530,8 +10532,6 @@ assert_no_sorry MAKH.KahlerMass.nijenhuis._proof_3
 #print axioms MAKH.KahlerMass.nijenhuis._proof_3
 assert_no_sorry MAKH.KahlerMass.nijenhuis._proof_4
 #print axioms MAKH.KahlerMass.nijenhuis._proof_4
-assert_no_sorry MAKH.KahlerMass.primitive._f
-#print axioms MAKH.KahlerMass.primitive._f
 assert_no_sorry MAKH.KahlerMass.primitive._proof_1
 #print axioms MAKH.KahlerMass.primitive._proof_1
 assert_no_sorry MAKH.KahlerMass.primitive._proof_2
@@ -10548,16 +10548,8 @@ assert_no_sorry MAKH.KahlerMass.primitive._proof_7
 #print axioms MAKH.KahlerMass.primitive._proof_7
 assert_no_sorry MAKH.KahlerMass.primitive._proof_8
 #print axioms MAKH.KahlerMass.primitive._proof_8
-assert_no_sorry MAKH.KahlerMass.primitive._sunfold
-#print axioms MAKH.KahlerMass.primitive._sunfold
-assert_no_sorry MAKH.KahlerMass.primitive._unsafe_rec
-#print axioms MAKH.KahlerMass.primitive._unsafe_rec
 assert_no_sorry MAKH.KahlerMass.primitive.eq_1
 #print axioms MAKH.KahlerMass.primitive.eq_1
-assert_no_sorry MAKH.KahlerMass.primitive.eq_2
-#print axioms MAKH.KahlerMass.primitive.eq_2
-assert_no_sorry MAKH.KahlerMass.primitive.match_1
-#print axioms MAKH.KahlerMass.primitive.match_1
 assert_no_sorry MAKH.AH.MeanSolution._proof_1
 #print axioms MAKH.AH.MeanSolution._proof_1
 assert_no_sorry MAKH.AH.MeanSolution._proof_2

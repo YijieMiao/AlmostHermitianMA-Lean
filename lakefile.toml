@@ -1,6 +1,6 @@
 name = "MAKH"
 version = "0.1.0"
-defaultTargets = ["MAKH", "DiniEndpoint"]
+defaultTargets = ["MAKH", "DiniEndpoint", "Geometry", "Paper"]
 testDriver = "Tests"
 
 [leanOptions]
@@ -28,3 +28,11 @@ name = "TauCeti"
 srcDir = "vendor"
 globs = ["TauCeti.*"]
 leanOptions = { autoImplicit = true, weak.linter.mathlibStandardSet = true, weak.linter.unusedVariables.analyzeTactics = true, weak.linter.style.longFile = 1500, weak.linter.style.longFileDefValue = 1500, weak.linter.style.header = true, warningAsError = true }
+
+[[lean_lib]]
+name = "Geometry"
+globs = ["Geometry.*"]
+
+[[lean_lib]]
+name = "Paper"
+globs = ["Paper.*"]

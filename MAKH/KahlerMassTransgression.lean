@@ -58,8 +58,12 @@ theorem wedgePow_first (A : SmoothForm I₀ M ℝ 2) : A.wedgePow 1 = A := by
 /-- The sum of mixed powers with one factor of the potential differential.
 The recursion orders a typical term as B^j ∧ α ∧ A^(m-j). -/
 def primitive (A B : SmoothForm I₀ M ℝ 2) (α : SmoothForm I₀ M ℝ 1) : (m : ℕ) → SmoothForm I₀ M ℝ (2*m+1)
-  | 0 => α
-  | m+1 => wedge (primitive A B α m) A + wedge (B.wedgePow (m+1)) α
+  := Nat.rec (motive := fun m => SmoothForm I₀ M ℝ (2*m+1)) α
+    (fun m p => wedge p A + wedge (B.wedgePow (m+1)) α)
+
+theorem primitive_succ (A B : SmoothForm I₀ M ℝ 2) (α : SmoothForm I₀ M ℝ 1) (m : ℕ) :
+    primitive A B α (m+1) =
+      wedge (primitive A B α m) A + wedge (B.wedgePow (m+1)) α := rfl
 
 theorem wedge_closed_right (A : SmoothForm I₀ M ℝ 2) {k : ℕ} (β : SmoothForm I₀ M ℝ k) (ha : mextDerivₗ I₀ 2 A = 0) :
     mextDerivₗ I₀ (k+2) (wedge β A) = wedge (mextDerivₗ I₀ k β) A := by
@@ -90,7 +94,7 @@ theorem transgression (A B : SmoothForm I₀ M ℝ 2) (α : SmoothForm I₀ M �
   induction m with
   | zero => rw [wedgePow_first,wedgePow_first]; exact he
   | succ m ih =>
-    rw [wedgePow_succ,wedgePow_succ B (m+1),primitive,map_add]
+    rw [wedgePow_succ,wedgePow_succ B (m+1),primitive_succ,map_add]
     erw [wedge_closed_right A (primitive A B α m) ha,wedge_closed_left _ _ (closed_power B hb m),smul_add]
     rw [← LinearMap.smul_apply,← map_smul,← ih,← map_smul,← he,
       map_sub,LinearMap.sub_apply,map_sub]

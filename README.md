@@ -1,69 +1,26 @@
-# Global Monge–Ampère estimates on almost Hermitian manifolds
+# Sharp Dini estimates for the complex Monge–Ampère equation on compact almost Hermitian manifolds
 
-Lean 4.36.0 formalization of the almost Hermitian Monge–Ampère estimates. The entry `MAKH` contains the main estimates. The entry `MAKH.OneChart` adds the local formulation for bounded Kähler potentials.
+[Read the paper (PDF)](ma_dini_8.pdf) · [Browse the main statements](Paper/Numbered.lean)
 
-## Ordinary Dini data
+[Paper.lean](Paper.lean) imports the proof libraries. [Numbered.lean](Paper/Numbered.lean) gives the statements of the main results in the order of the paper. The source uses Lean 4.36.0, the Mathlib revision in [lakefile.toml](lakefile.toml) and the bundled [TauCeti](vendor/README.md) sources.
 
-[Theorems A and B](DiniEndpoint/ABTheorems.lean) establish the global estimates and classical solvability for ordinary Dini data without an a priori trace bound, and sharpness for continuous concave moduli on each fixed background in complex dimension at least two. The Lean proofs construct the auxiliary comparison and the localized counterexamples. See the [proof guide](DiniEndpoint/README.md), [statement tests](Tests/DiniEndpoint.lean) and [verification record](Checks/DiniEndpoint.txt).
+## Main results
 
-## Estimates in the preceding manuscript
+* [Theorem 1.1](Paper/Numbered.lean) gives classical existence, uniqueness, the real Hessian and complex trace estimates, uniform equivalence of the forms and a common modulus for the coordinate Hessians. The integral of the modulus divided by the radius is finite. There is no trace bound in the hypotheses.
+* [Theorem 1.2](Paper/Numbered.lean) proves sharpness on each fixed background in complex dimension at least two. For a continuous concave modulus the Dini condition is equivalent to each of three assertions. For a non-Dini modulus a single sequence gives divergence at the prescribed point, a uniform first derivative bound and a limiting datum with no classical solution.
+* [Corollary 1.4 and Theorem 1.5](Paper/Numbered.lean) concern Hölder data and the prescribed trace problem, including the criterion on the flat torus.
+* [Corollary 7.3](Paper/Section73.lean) identifies the bounded Kähler solution. The proof obtains [local potentials](Paper/LocalPotential.lean) from holomorphic coordinates and the closed positive form, and identifies [the local recursive product](Paper/BTDefinition.lean) with the measure obtained by decreasing approximation.
 
-The [verification report](VERIFICATION.md) describes the earlier numbering and hypotheses. The unconditional Hessian estimate in that version uses the square-root Dini condition, or ordinary Dini continuity together with a trace cap.
+[The proof guide](VERIFICATION.md) lists the results in all eight sections. The current numbering is the one in this guide and in the declarations under MAKH.Numbered. Some names in the underlying libraries are retained for compatibility.
 
-| Revised paper | Proof | Check |
-|---|---|---|
-| 1.1 | [Hölder data](MAKH/PaperHolder.lean) | [Expanded equation](scripts/OriginalHolder.lean) |
-| 1.2 | [Dini estimates](MAKH/PaperDini.lean) and [common modulus](MAKH/MainDiniChart.lean) | [Expanded equation and mixed trace](scripts/OriginalDini.lean) |
-| 1.3(1) | [Prescribed trace and mixed exterior power](MAKH/PaperTrace.lean) | [Compact chart sets](Tests/PaperTrace.lean) |
-| 1.3(2) | [Flat criterion and sequence in operator norm](MAKH/TorusOperator.lean) | [Criterion](Tests/TorusOperator.lean) |
-| §4.6 | [Quantitative scale bound](MAKH/PeakRadius.lean) and [application](MAKH/AccelExact.lean) | [Averaged inequality](Tests/PeakRadius.lean) |
-| 6.3 | [Local Kähler potentials](MAKH/OneChart.lean) | [Mean normalization](Tests/CoverMean.lean) |
+## Reproduction
 
-## Supplement to the revised paper
-
-The [preceding snapshot](https://github.com/YijieMiao/AlmostHermitianMA-Lean/tree/fef60f4d66446c7a1f0b641daa517d9f25615267) contains 2,352 Lean files. The main project, tests, scripts and vendored sources account for 2,348. Four [standalone files](SectionChecks/README.md) check 64 scalar identities and inequalities associated with Sections 3–6. Each file imports only Lean.
-
-Run `python3 scripts/check_sections.py` to check all four files without building the main project. The [verification records](Checks/README.md) include the axiom reports and the dependency paths for the revised statements.
-
-## Earlier v6 numbering
-
-The next table retains the statement numbers of the original formalization.
-
-| Statement | Proof | Public test |
-|---|---|---|
-| 1.1 | [Exact Hölder estimate and unique solution](MAKH/PaperHolder.lean) | [Call](Tests/PaperHolder.lean) |
-| 1.2 | [Two Dini thresholds and the common modulus](MAKH/PaperDini.lean) | [Call](Tests/PaperDini.lean) |
-| 2.1 | [Uniform modulus](MAKH/AbpTheorem.lean) | [Call](Tests/CompactPaper.lean) |
-| 2.2 | [Scale lemma](MAKH/Gauge.lean) | [Call](Tests/Gauge.lean) |
-| 2.3 | [Two-point comparison](MAKH/TwoPointFull.lean) | [Call](Tests/TwoPointFull.lean) |
-| 3.1 | [Maximization](MAKH/MaxBaseLemma.lean) | [Call](Tests/MaxBaseLemma.lean) |
-| 3.3 | [Transport and matrix comparison](MAKH/AccelPeak.lean) | [Call](Tests/AccelPeak.lean) |
-| 3.4 | [Variance at a maximizing pair](MAKH/AccelSpread.lean) | [Call](Tests/AccelSpread.lean) |
-| 4.1 | [Trace and real Hessian estimates](MAKH/TraceForwardLemma.lean) | [Call](Tests/TraceForward.lean) |
-| 4.2 | [Viscosity and classical solutions](MAKH/ViscFromAHDini.lean) | [Call](Tests/ViscFromAHDini.lean) |
-| 4.3 | [A bounded potential in local charts](MAKH/OneChart.lean) | [Call](Tests/OneChart.lean) |
-| 5.1 | [A fixed product torus](MAKH/Torus.lean) | [Call](Tests/Torus.lean) |
-| 5.2 | [Criterion under a prescribed trace bound](MAKH/MainTorusData.lean) | [Call](Tests/MainTorusData.lean) |
-
-The proofs use [viscosity interior regularity](MAKH/ViscEK.lean), [the a priori estimate at the maximum](MAKH/AccelExact.lean) and [smooth solvability](MAKH/CTWRealSolve.lean). Corollary 4.3 (now 6.3) takes the local potential description of a bounded plurisubharmonic solution, with one suitable chart near each point. It uses local measures defined by decreasing smooth approximations. It compares with a strictly positive classical solution. The independent proof does not establish the general Błocki uniqueness theorem for two arbitrary bounded potentials with a common singular measure.
-
-## Reproduce
-
-Use the pinned toolchain and dependencies. The audit scripts use Python 3.10 or later and GNU sha256sum. The first run needs network access for package sources and the Mathlib cache.
+With elan, Git, Python 3.9 or later and shasum installed, run the following commands from the directory containing lakefile.toml. The first command downloads the Mathlib cache and can be omitted if it is already available.
 
 ```sh
-python3 scripts/check_sections.py
 lake exe cache get
-lake build --wfail
-lake build +TauCeti.Geometry.Manifold.Riemannian.Geodesic.Exponential.Variation --wfail
-python3 scripts/check_endpoint.py
-python3 scripts/check_axioms.py
-python3 scripts/check_manuscript.py
-lake test --wfail
-lake test
-python3 scripts/check_original.py
-python3 scripts/vendor_audit.py
-LEAN_NUM_THREADS=1 lake env lean -j1 -DwarningAsError=true --run scripts/ReplayProject.lean
+sh validation/run.sh
+python3 validation/vendor.py
 ```
 
-The independent checks [OriginalHolder](scripts/OriginalHolder.lean) and [OriginalDini](scripts/OriginalDini.lean) expand the exterior-power equation and the data bounds. The selected Tau Ceti modules retain their [original license](vendor/LICENSE) and [source attribution](vendor/README.md).
+[The verification script](validation/run.sh) builds the libraries and tests with warnings treated as errors. It prints the [selected statements](validation/Statements.lean), checks their dependencies and replays the project declarations in the Lean kernel. The outputs go to audit/edition. The separate check of the bundled dependency writes to audit/.
