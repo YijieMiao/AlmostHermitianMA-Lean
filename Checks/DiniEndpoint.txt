@@ -1,9 +1,12 @@
-Ordinary Dini extension, 15 December 2026
-Lean 4.36.0. The original MAKH sources are unchanged from fef60f4.
-The geometric comparison and cutoff hypotheses are still required.
+Ordinary Dini estimates and sharpness, 15 December 2026
+Lean 4.36.0
+Entry points in DiniEndpoint/ABTheorems.lean
+Direct applications and assert_no_sorry in Tests/DiniEndpoint.lean
 
 lake build --wfail     PASS
-lake test --wfail      PASS (existing test suite)
+Build completed successfully (12777 jobs).
+lake test --wfail      PASS
+
 python3 scripts/check_sections.py
 Section 3: 8 checks passed
 Section 4: 16 checks passed
@@ -11,31 +14,303 @@ Section 5: 20 checks passed
 Section 6: 20 checks passed
 All 64 scalar checks passed.
 
+lake env lean -j2 -DwarningAsError=true scripts/EndpointStatements.lean
+'MAKH.AB.theorem_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAKH.AB.theorem_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAKH.AB.smooth_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAKH.AB.build_cutoffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAKH.AB.Auxiliary.graph_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAKH.AB.theorem_B_nonDini' depends on axioms: [propext, Classical.choice, Quot.sound]
+MAKH.AB.theorem_A.{u_1} {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] {n : ℕ}
+  {M : Type u_1} [MetricSpace M] [ChartedSpace V M] [IsManifold (modelWithCornersSelf ℝ V) (↑⊤) M]
+  [Bundle.RiemannianBundle fun x => TangentSpace (modelWithCornersSelf ℝ V) x]
+  [IsContMDiffRiemannianBundle (modelWithCornersSelf ℝ V) (↑⊤) V fun x => TangentSpace (modelWithCornersSelf ℝ V) x]
+  [IsRiemannianManifold (modelWithCornersSelf ℝ V) M] [CompactSpace M] [ConnectedSpace M] {J : MAKH.AH.EndField V M}
+  {ωg χ : MAKH.AH.TwoField V M} {A R : ℝ} {Ω : ℝ → ℝ} (hd : Module.finrank ℝ V = 2 * n) (hn : 0 < n)
+  (hJ : MAKH.AH.IsComplexField J) (hw : MAKH.AH.IsPositiveForm J ωg) (hχ : MAKH.AH.IsPositiveForm J χ)
+  (hg : ∀ (x : M) (X Y : TangentSpace (modelWithCornersSelf ℝ V) x), ((ωg x) X) ((J x) Y) = inner ℝ X Y) (hA : 0 ≤ A)
+  (hR : 0 < R) (hΩ : MonotoneOn Ω (Set.Icc 0 R)) (hnn : ∀ t ∈ Set.Icc 0 R, 0 ≤ Ω t) (hi : MAKH.DiniAt Ω R 1) :
+  (∃ C B,
+      0 < C ∧
+        0 < B ∧
+          ∀ (F : M → ℝ),
+            (∀ (x : M), |F x| ≤ A) →
+              MAKH.IsDataModulus F Ω R →
+                ∃ u b,
+                  MAKH.AH.solution n hw hχ u F b ∧
+                    (∀ (v : M → ℝ) (c : ℝ), MAKH.AH.solution n hw hχ v F c → v = u ∧ c = b) ∧
+                      (∀ (v : M → ℝ) (c : ℝ), MAKH.AH.viscosity n hw hχ v F c → v = u ∧ c = b) ∧
+                        MAKH.AH.ReferenceBounds J ωg χ B u ∧
+                          (∃! τ,
+                              MAKH.TwoPoint.TraceDensity n hw hχ u τ ∧
+                                ((|b| + ⨆ x, |u x|) + ⨆ x, ‖mfderiv% u x‖) + MAKH.TwoPoint.hessianSup u + ⨆ x, τ x ≤
+                                  C) ∧
+                            ∀ (x : M) (X Y : TangentSpace (modelWithCornersSelf ℝ V) x),
+                              |TauCeti.Manifold.hessian (modelWithCornersSelf ℝ V) u x X Y| ≤ C * ‖X‖ * ‖Y‖) ∧
+    ∀ e ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℝ V) (↑⊤) M,
+      ∀ (S : Set V),
+        IsCompact S →
+          S ⊆ e.target →
+            ∃ m,
+              Monotone m ∧
+                m 0 = 0 ∧
+                  Filter.Tendsto m (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) ∧
+                    ∀ (u F : M → ℝ) (b : ℝ),
+                      MAKH.AH.solution n hw hχ u F b →
+                        (∀ (x : M), |F x| ≤ A) →
+                          MAKH.IsDataModulus F Ω R →
+                            ∀ x ∈ S, ∀ y ∈ S, ‖MAKH.Jet.d2 (u ∘ ↑e.symm) x - MAKH.Jet.d2 (u ∘ ↑e.symm) y‖ ≤ m (dist x y)
+MAKH.AB.theorem_B.{u_1} {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] {n : ℕ}
+  {M : Type u_1} [MetricSpace M] [ChartedSpace V M] [IsManifold (modelWithCornersSelf ℝ V) (↑⊤) M]
+  [Bundle.RiemannianBundle fun x => TangentSpace (modelWithCornersSelf ℝ V) x]
+  [IsContMDiffRiemannianBundle (modelWithCornersSelf ℝ V) (↑⊤) V fun x => TangentSpace (modelWithCornersSelf ℝ V) x]
+  [IsRiemannianManifold (modelWithCornersSelf ℝ V) M] [CompactSpace M] [ConnectedSpace M] {J : MAKH.AH.EndField V M}
+  {ωg χ : MAKH.AH.TwoField V M} {K r₀ : ℝ} {Ω : ℝ → ℝ} (hd : Module.finrank ℝ V = 2 * n) (hn : 2 ≤ n)
+  (hJ : MAKH.AH.IsComplexField J) (hw : MAKH.AH.IsPositiveForm J ωg) (hχ : MAKH.AH.IsPositiveForm J χ)
+  (hg : ∀ (x : M) (X Y : TangentSpace (modelWithCornersSelf ℝ V) x), ((ωg x) X) ((J x) Y) = inner ℝ X Y) (hK : 0 < K)
+  (hr : r₀ ∈ Set.Ioc 0 1) (hm : MonotoneOn Ω (Set.Icc 0 r₀)) (hc : ConcaveOn ℝ (Set.Icc 0 r₀) Ω) (hz : Ω 0 = 0)
+  (hΩ : ContinuousOn Ω (Set.Icc 0 r₀)) :
+  (MAKH.DiniAt Ω r₀ 1 ↔
+      ∃ T,
+        ∀ (u F : M → ℝ) (b : ℝ),
+          MAKH.AH.solution n hw hχ u F b →
+            ContMDiff (modelWithCornersSelf ℝ V) (modelWithCornersSelf ℝ ℝ) (↑⊤) u →
+              (∀ (x : M), |F x| ≤ K) →
+                MAKH.IsDataModulus F Ω r₀ →
+                  ∀ (τ : M → ℝ), MAKH.TwoPoint.TraceDensity n hw hχ u τ → ∀ (x : M), τ x ≤ T) ∧
+    (MAKH.DiniAt Ω r₀ 1 ↔
+        ∃ H,
+          ∀ (u F : M → ℝ) (b : ℝ),
+            MAKH.AH.solution n hw hχ u F b →
+              ContMDiff (modelWithCornersSelf ℝ V) (modelWithCornersSelf ℝ ℝ) (↑⊤) u →
+                (∀ (x : M), |F x| ≤ K) → MAKH.IsDataModulus F Ω r₀ → MAKH.TwoPoint.hessianSup u ≤ H) ∧
+      (MAKH.DiniAt Ω r₀ 1 ↔
+          ∀ (F : M → ℝ), (∀ (x : M), |F x| ≤ K) → MAKH.IsDataModulus F Ω r₀ → ∃ u b, MAKH.AH.solution n hw hχ u F b) ∧
+        (¬MAKH.DiniAt Ω r₀ 1 → ∀ (o : M), MAKH.AB.SharpSequence n hw hχ K r₀ Ω o)
+
 python3 scripts/check_endpoint.py
-441 declarations in 17 modules including the root
+3220 declarations in 181 modules including the root
 Axioms: ['Classical.choice', 'Quot.sound', 'propext']
 MAKH.AB.theorem_A_of_comparison ['Classical.choice', 'Quot.sound', 'propext']
 MAKH.ABSharp.limiting_obstruction ['Classical.choice', 'Quot.sound', 'propext']
 MAKH.ABSharp.trace_hessian_diverge ['Classical.choice', 'Quot.sound', 'propext']
+MAKH.AB.uniform_gauge ['Classical.choice', 'Quot.sound', 'propext']
+MAKH.AB.Lift.uniform_patch ['Classical.choice', 'Quot.sound', 'propext']
 MAKH.AB.theorem_B_of_comparison_and_cutoffs ['Classical.choice', 'Quot.sound', 'propext']
-Accepted 17 modules including the root, 441 declarations
+MAKH.AB.build_cutoffs ['Classical.choice', 'Quot.sound', 'propext']
+MAKH.AB.theorem_B_necessity ['Classical.choice', 'Quot.sound', 'propext']
+MAKH.AB.theorem_B_nonDini ['Classical.choice', 'Quot.sound', 'propext']
+MAKH.AB.Auxiliary.graph_bounds ['Classical.choice', 'Quot.sound', 'propext']
+MAKH.AB.smooth_comparison ['Classical.choice', 'Quot.sound', 'propext']
+MAKH.AB.theorem_A ['Classical.choice', 'Quot.sound', 'propext']
+MAKH.AB.theorem_B ['Classical.choice', 'Quot.sound', 'propext']
+MAKH.AB.theorem_A -> MAKH.AB.Auxiliary.graph_bounds
+MAKH.AB.theorem_A -> MAKH.AB.Auxiliary.graph_bounds -> MAKH.AB.Lift.uniform_patch
+MAKH.AB.theorem_A -> MAKH.AB.Auxiliary.graph_bounds -> MAKH.AB.Lift.uniform_patch -> MAKH.AB.Lift.patch_at -> MAKH.AB.unitary_patch
+MAKH.AB.theorem_A -> MAKH.AB.Auxiliary.graph_bounds -> MAKH.AB.DiagonalGauge.lift_end
+MAKH.AB.theorem_A -> MAKH.AB.Auxiliary.scaled_of_graph -> MAKH.AB.Auxiliary.smooth_of_graph -> MAKH.AB.Auxiliary.comparison_of_disk -> MAKH.AB.Auxiliary.local_bounds -> MAKH.AB.Auxiliary.regime -> MAKH.AB.uniform_geo -> MAKH.AB.uniform_gauge
+MAKH.AB.theorem_A -> MAKH.AB.Auxiliary.scaled_of_graph -> MAKH.AB.Auxiliary.smooth_of_graph -> MAKH.AB.Auxiliary.comparison_of_disk -> MAKH.AB.Auxiliary.local_bounds -> MAKH.AB.Auxiliary.Regime.path_decrease -> MAKH.AB.Auxiliary.Regime.coercive_at -> MAKH.AB.score_spectrum -> MAKH.AB.Largest.weighted_support
+MAKH.AB.theorem_A -> MAKH.AB.Auxiliary.scaled_of_graph -> MAKH.AB.Auxiliary.smooth_of_graph -> MAKH.AB.Auxiliary.comparison_of_disk -> MAKH.AB.Auxiliary.local_bounds -> MAKH.AB.Auxiliary.Regime.path_decrease -> MAKH.AB.Auxiliary.Regime.coercive_at -> MAKH.AB.DiagonalGauge.high_diff
+MAKH.AB.theorem_A -> MAKH.AB.Auxiliary.scaled_of_graph -> MAKH.AB.Auxiliary.smooth_of_graph -> MAKH.AB.Auxiliary.comparison_of_disk -> MAKH.AB.Auxiliary.smooth_comparison -> MAKH.AB.Auxiliary.regularized_chains -> MAKH.AB.Auxiliary.chain_exists -> MAKH.AB.Auxiliary.resolvent -> MAKH.AB.Auxiliary.solve
+MAKH.AB.theorem_A -> MAKH.AB.Auxiliary.scaled_of_graph -> MAKH.AB.Auxiliary.smooth_of_graph -> MAKH.AB.Auxiliary.comparison_of_disk -> MAKH.AB.Auxiliary.smooth_comparison -> MAKH.AB.Auxiliary.regularized_chains -> MAKH.AB.Auxiliary.chain_exists
+MAKH.AB.theorem_A -> MAKH.AB.Auxiliary.scaled_of_graph -> MAKH.AB.Auxiliary.smooth_of_graph -> MAKH.AB.Auxiliary.comparison_of_disk -> MAKH.AB.Auxiliary.local_bounds -> MAKH.AB.Auxiliary.endpoint
+MAKH.AB.theorem_A -> MAKH.AB.Auxiliary.scaled_of_graph -> MAKH.AB.Auxiliary.smooth_of_graph -> MAKH.AB.Auxiliary.comparison_of_disk -> MAKH.AB.Auxiliary.local_bounds -> MAKH.AB.Auxiliary.Regime.path_decrease
+MAKH.AB.theorem_A -> MAKH.AB.Auxiliary.scaled_of_graph -> MAKH.AB.Auxiliary.smooth_of_graph -> MAKH.AB.Auxiliary.disk_estimates -> MAKH.AB.Auxiliary.ComparisonPoint.contact_of_graph
+Checked 12 dependency paths from MAKH.AB.theorem_A
+MAKH.AB.theorem_B -> MAKH.AB.smooth_comparison
+MAKH.AB.theorem_B -> MAKH.AB.Auxiliary.graph_bounds
+MAKH.AB.theorem_B -> MAKH.AB.smooth_data
+MAKH.AB.theorem_B -> MAKH.AB.theorem_B_of_comparison -> MAKH.AB.build_cutoffs
+MAKH.AB.theorem_B -> MAKH.AB.theorem_B_of_comparison -> MAKH.AB.build_cutoffs -> MAKH.ABSharp.uniform_fields
+MAKH.AB.theorem_B -> MAKH.AB.theorem_B_of_comparison -> MAKH.AB.build_cutoffs -> MAKH.ABSharp.choose_scales
+MAKH.AB.theorem_B -> MAKH.AB.theorem_B_of_comparison -> MAKH.AB.build_cutoffs -> MAKH.ABSharp.ChartErrors.cutoffs
+MAKH.AB.theorem_B -> MAKH.AB.theorem_B_of_comparison -> MAKH.AB.theorem_B_of_comparison_and_cutoffs -> MAKH.ABSharp.limiting_obstruction
+MAKH.AB.theorem_B -> MAKH.AB.theorem_B_of_comparison -> MAKH.AB.theorem_B_of_comparison_and_cutoffs -> MAKH.ABSharp.trace_hessian_diverge
+MAKH.AB.theorem_B -> MAKH.AB.theorem_B_of_comparison -> MAKH.AB.theorem_B_nonDini
+Checked 10 dependency paths from MAKH.AB.theorem_B
+Accepted 181 modules including the root, 3220 declarations
 
-replayed DiniEndpoint.ABAbsorption 4
+Kernel replay by module
+replayed DiniEndpoint.ABAUXKernel 4
+replayed DiniEndpoint.ABAUXChart 4
 replayed DiniEndpoint.ABIteration 17
 replayed DiniEndpoint.ABComparison 118
-replayed DiniEndpoint.ABCompletion 10
 replayed DiniEndpoint.ABFirst 4
-replayed DiniEndpoint.ABLast 16
+replayed DiniEndpoint.ABGeodesic 6
+replayed DiniEndpoint.ABAUXPartition 7
+replayed DiniEndpoint.ABAUXLinear 8
+replayed DiniEndpoint.ABAUXOpen 6
+replayed DiniEndpoint.ABAUXBoot 9
+replayed DiniEndpoint.ABAUXPath 9
+replayed DiniEndpoint.ABAUXClosed 5
 replayed DiniEndpoint.ABDyadic 25
-replayed DiniEndpoint.ABManifold 22
-replayed DiniEndpoint.ABSharp 12
-replayed DiniEndpoint.ABSharpScales 29
-replayed DiniEndpoint.ABSharpSeries 25
-replayed DiniEndpoint.ABSharpTrace 10
-replayed DiniEndpoint.ABCriterion 51
 replayed DiniEndpoint.ABEffective 26
 replayed DiniEndpoint.ABScaleFacts 26
+replayed DiniEndpoint.ABAUXSolve 18
+replayed DiniEndpoint.ABAUXChain 23
+replayed DiniEndpoint.ABAUXRegularize 14
+replayed DiniEndpoint.ABAttain 11
+replayed DiniEndpoint.ABFirstGeodesic 3
+replayed DiniEndpoint.ABAUXWeight 11
+replayed DiniEndpoint.ABLast 16
+replayed DiniEndpoint.ABCompletion 10
+replayed DiniEndpoint.ABManifold 22
+replayed DiniEndpoint.ABAUXScale 14
+replayed DiniEndpoint.ABAUXPower 10
+replayed DiniEndpoint.ABPeak 28
+replayed DiniEndpoint.ABAUXPeak 6
+replayed DiniEndpoint.ABAUXPhase 8
+replayed DiniEndpoint.ABAUXBounds 18
+replayed DiniEndpoint.ABAUXData 36
+replayed DiniEndpoint.ABAUXDisk 64
+replayed DiniEndpoint.ABAUXTriple 10
+replayed DiniEndpoint.ABAUXRefine 18
+replayed DiniEndpoint.ABAUXComparison 9
+replayed DiniEndpoint.ABAUXTopLimit 5
+replayed DiniEndpoint.ABAUXSegment 11
+replayed DiniEndpoint.ABAUXContinuation 6
+replayed DiniEndpoint.ABAUXScaleData 17
+replayed DiniEndpoint.ABAUXFirstScale 4
+replayed DiniEndpoint.ABAUXPathGain 20
+replayed DiniEndpoint.ABAUXPrefix 11
+replayed DiniEndpoint.ABAUXEndpoint 4
+replayed DiniEndpoint.ABAUXParameters 25
+replayed DiniEndpoint.ABAUXTangent 11
+replayed DiniEndpoint.ABAUXTopJets 12
+replayed DiniEndpoint.ABAUXDrift 7
+replayed DiniEndpoint.ABVariation 18
+replayed DiniEndpoint.ABLift 23
+replayed DiniEndpoint.ABLLRay 20
+replayed DiniEndpoint.ABLLSpectral 64
 replayed DiniEndpoint.ABWeights 46
+replayed DiniEndpoint.ABDetCurve 23
+replayed DiniEndpoint.ABDetGauge 5
+replayed DiniEndpoint.ABRescaleLog 39
+replayed DiniEndpoint.ABSharp 12
+replayed DiniEndpoint.ABSharpScales 29
+replayed DiniEndpoint.ABRescale 30
+replayed DiniEndpoint.ABSharpSeries 25
+replayed DiniEndpoint.ABSharpTrace 10
+replayed DiniEndpoint.ABLocalChart 37
+replayed DiniEndpoint.ABLocalCenter 58
+replayed DiniEndpoint.ABRescaleCenter 39
+replayed DiniEndpoint.ABRescaleSeries 40
+replayed DiniEndpoint.ABLocalBound 9
+replayed DiniEndpoint.ABLocalDensity 9
+replayed DiniEndpoint.ABLocalDet 9
+replayed DiniEndpoint.ABRescaleChart 35
+replayed DiniEndpoint.ABDetFrame 23
+replayed DiniEndpoint.ABRescaleJet 20
+replayed DiniEndpoint.ABLocalGerm 9
+replayed DiniEndpoint.ABRescaleResponse 7
+replayed DiniEndpoint.ABDetManifold 40
+replayed DiniEndpoint.ABDetResolvent 9
+replayed DiniEndpoint.ABDetBasis 13
+replayed DiniEndpoint.ABPolar 5
+replayed DiniEndpoint.ABDetFields 16
+replayed DiniEndpoint.ABDetProjection 14
+replayed DiniEndpoint.ABLLTop 3
+replayed DiniEndpoint.ABLLHessian 20
+replayed DiniEndpoint.ABLLNormal 30
+replayed DiniEndpoint.ABLLCov 70
+replayed DiniEndpoint.ABLLJet 20
+replayed DiniEndpoint.ABDetScalar 3
+replayed DiniEndpoint.ABDetEntries 37
+replayed DiniEndpoint.ABDetExpansion 20
+replayed DiniEndpoint.ABDetRows 26
+replayed DiniEndpoint.ABLLFourth 19
+replayed DiniEndpoint.ABLLNormalJets 24
+replayed DiniEndpoint.ABLLExchange 14
+replayed DiniEndpoint.ABDetExchange 35
+replayed DiniEndpoint.ABFrameBounds 25
+replayed DiniEndpoint.ABGaugeChart 13
+replayed DiniEndpoint.ABGaugeRotate 9
+replayed DiniEndpoint.ABGaugeBounds 27
+replayed DiniEndpoint.ABLLGauge 31
+replayed DiniEndpoint.ABDetFirst 22
+replayed DiniEndpoint.ABDetOperator 33
+replayed DiniEndpoint.ABDetYoung 12
+replayed DiniEndpoint.ABDetHigh 25
+replayed DiniEndpoint.ABLLRChart 20
+replayed DiniEndpoint.ABLLRLocal 17
+replayed DiniEndpoint.ABLLRBound 13
+replayed DiniEndpoint.ABLLErrors 5
+replayed DiniEndpoint.ABLLCombined 11
+replayed DiniEndpoint.ABAbsorption 4
+replayed DiniEndpoint.ABDetBochner 35
+replayed DiniEndpoint.ABLLHigh 16
+replayed DiniEndpoint.ABDetChain 17
+replayed DiniEndpoint.ABLLLog 14
+replayed DiniEndpoint.ABDetSpeed 25
+replayed DiniEndpoint.ABDetPhase 31
+replayed DiniEndpoint.ABGaugeCover 11
+replayed DiniEndpoint.ABLLUniform 28
+replayed DiniEndpoint.ABLLAbsorb 1
+replayed DiniEndpoint.ABDetEnergy 37
+replayed DiniEndpoint.ABLLDiff 11
+replayed DiniEndpoint.ABAUXRegime 28
+replayed DiniEndpoint.ABAUXScalarDiff 4
+replayed DiniEndpoint.ABLLMaximum 12
+replayed DiniEndpoint.ABControlled 2
+replayed DiniEndpoint.ABFiber 10
+replayed DiniEndpoint.ABVertical 8
+replayed DiniEndpoint.ABTilt 23
+replayed DiniEndpoint.ABEntries 11
+replayed DiniEndpoint.ABCap 17
+replayed DiniEndpoint.ABAUXCoercive 3
+replayed DiniEndpoint.ABAUXDiskDiff 6
+replayed DiniEndpoint.ABAUXPathDiff 11
+replayed DiniEndpoint.ABDiskEntries 17
+replayed DiniEndpoint.ABDiskContact 12
+replayed DiniEndpoint.ABDetLift 13
+replayed DiniEndpoint.ABLiftInterface 8
+replayed DiniEndpoint.ABAUXFinalChoices 11
+replayed DiniEndpoint.ABAUXAssembly 9
+replayed DiniEndpoint.ABLLTrace 24
+replayed DiniEndpoint.ABLLDensity 4
+replayed DiniEndpoint.ABLLPlane 14
+replayed DiniEndpoint.ABLLHorizontalScalar 8
+replayed DiniEndpoint.ABDetLiftTrace 22
+replayed DiniEndpoint.ABLLHorizontalCore 11
+replayed DiniEndpoint.ABDetLiftJets 15
+replayed DiniEndpoint.ABDetLiftScalar 6
+replayed DiniEndpoint.ABDetLiftPenalty 15
+replayed DiniEndpoint.ABLLSize 4
+replayed DiniEndpoint.ABLLHorizontal 10
+replayed DiniEndpoint.ABAUXGraph 5
+replayed DiniEndpoint.ABAUXScaled 3
+replayed DiniEndpoint.ABAUXStationary 3
+replayed DiniEndpoint.ABUnitaryPatch 19
+replayed DiniEndpoint.ABDriftIn 43
+replayed DiniEndpoint.ABLiftJet 37
+replayed DiniEndpoint.ABLiftControl 17
+replayed DiniEndpoint.ABLiftSmooth 22
+replayed DiniEndpoint.ABLiftFamily 12
+replayed DiniEndpoint.ABLiftPatch 32
+replayed DiniEndpoint.ABAUXTilt 3
+replayed DiniEndpoint.ABCriterion 51
+replayed DiniEndpoint.ABLocalLip 15
+replayed DiniEndpoint.ABLocalCOne 23
+replayed DiniEndpoint.ABLocalCutoffs 3
+replayed DiniEndpoint.ABLocalProfile 12
+replayed DiniEndpoint.ABRescaleProfiles 27
+replayed DiniEndpoint.ABProfileBounds 19
+replayed DiniEndpoint.ABUnitFields 27
+replayed DiniEndpoint.ABRescaleUniform 8
+replayed DiniEndpoint.ABLocalExtend 19
+replayed DiniEndpoint.ABScaleChoice 1
+replayed DiniEndpoint.ABBlowup 15
+replayed DiniEndpoint.ABLiftCommute 9
+replayed DiniEndpoint.ABDetLiftFirst 15
+replayed DiniEndpoint.ABGraphCommute 11
+replayed DiniEndpoint.ABDetLiftEnd 13
+replayed DiniEndpoint.ABDetLiftLocal 1
+replayed DiniEndpoint.ABLiftRow 26
+replayed DiniEndpoint.ABRestrict 7
+replayed DiniEndpoint.ABLiftTransfer 39
+replayed DiniEndpoint.ABLiftSum 25
+replayed DiniEndpoint.ABGraphBounds 7
+replayed DiniEndpoint.ABTheorems 7
 replayed DiniEndpoint 0
-Repeated theorem proofs rechecked under fresh names 0
-Accepted 17 modules including the root, 441 declarations
+Repeated theorem proofs rechecked under fresh names 14
+Accepted 181 modules including the root, 3220 declarations

@@ -2,7 +2,7 @@
 
 [Statement tests](Tests) · [Dependency checks](scripts/check_manuscript.py) · [Reproduction](#reproduction)
 
-**Scope.** The three theorems in this report use the numbering and hypotheses of the [preceding version](https://github.com/YijieMiao/AlmostHermitianMA-Lean/tree/fef60f4d66446c7a1f0b641daa517d9f25615267). The new [ordinary Dini results](DiniEndpoint/README.md) have separate conditional statements and a separate [kernel and axiom check](Checks/DiniEndpoint.txt). The numerical counts below refer to the earlier library.
+**Scope.** The three theorems in this report use the numbering and hypotheses of the [preceding version](https://github.com/YijieMiao/AlmostHermitianMA-Lean/tree/fef60f4d66446c7a1f0b641daa517d9f25615267). The new [ordinary Dini results](DiniEndpoint/README.md) are proved in [ABTheorems](DiniEndpoint/ABTheorems.lean) under the manuscript hypotheses, with separate [statement tests](Tests/DiniEndpoint.lean) and [kernel, dependency and axiom checks](Checks/DiniEndpoint.txt). The numerical counts below refer to the earlier library.
 
 The formal results establish the mathematical conclusions under the hypotheses in their types. The prose, the interpretation of the analytic definitions, and the correspondence with the cited literature were reviewed separately. In particular, the proof of the prescribed exponent in Lean is independent of the appeal to Chu in §6.2.
 

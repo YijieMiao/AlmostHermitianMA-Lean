@@ -1,42 +1,51 @@
 # Ordinary Dini data and sharpness on a fixed background
 
-**Status on 15 December 2026.** The two endpoint theorems are conditional reductions. The geometric hypotheses are visible in their Lean types. The baseline estimates at [fef60f4](https://github.com/YijieMiao/AlmostHermitianMA-Lean/tree/fef60f4d66446c7a1f0b641daa517d9f25615267) remain available with their original hypotheses and numbering.
+[Final statements and proofs](ABTheorems.lean) · [Statement tests](../Tests/DiniEndpoint.lean) · [Verification record](../Checks/DiniEndpoint.txt)
 
-## Entry points
+## Theorems
 
-* [Theorem A](ABManifold.lean) is `MAKH.AB.theorem_A_of_comparison`. It requires `SmoothComparison` on the classes used for smoothing. Given this input, the conclusion covers ordinary Dini data, classical existence, uniqueness, identification with viscosity solutions, bounds for the two forms, the intrinsic Hessian, the trace and a common modulus on compact chart sets. It assumes no trace bound on the given solution.
-* [Theorem B](ABCriterion.lean) is `MAKH.AB.theorem_B_of_comparison_and_cutoffs`. It requires the smooth comparison on the original and scaled classes in the Dini case and a realization of `Cutoffs` at a prescribed point in the non-Dini case. For a continuous concave modulus the result is the equivalence of the Dini integral, a uniform complex trace bound, a uniform real Hessian bound and classical solvability throughout the class. The dimension assumption is $n\ge2$ and the data bound is positive.
+**Theorem A.** For a bounded log density with a Dini modulus, `MAKH.AB.theorem_A` gives a unique normalized classical solution on a compact connected almost Hermitian manifold. It gives uniform bounds for the normalization constant, the potential, its differential, the real Hessian and the complex trace, as well as two-sided bounds relative to the reference form. The coordinate Hessians share a modulus of continuity on every compact subset of a chart. The theorem also identifies normalized viscosity solutions.
 
-## Proofs and their scope
+The constants precede the quantifier over the data. The scalar and form bounds have separate constants, whose maximum works for both. The proof allows positive complex dimension and a nonnegative size bound. The hypotheses require ordinary Dini integrability of the original modulus, with no trace bound on the solution.
 
-| Argument | Lean source | What is checked |
-|---|---|---|
-| Auxiliary scales | [ABDyadic](ABDyadic.lean), [ABScaleFacts](ABScaleFacts.lean) | Log-density oscillation, change of variables, uniform dyadic summation, the interpolation limit, and the maximum principle recurrence from the operator ordering at extrema. |
-| Differential inequality | [ABWeights](ABWeights.lean), [ABAbsorption](ABAbsorption.lean) | Second derivative of the log determinant, Hermitian row decomposition, weighted Cauchy–Schwarz, Young's inequality with half of the positive square retained, and absorption under the stated pointwise bounds. |
-| Endpoint maxima | [ABFirst](ABFirst.lean), [ABLast](ABLast.lean) | The first loss tends to zero by the mean value theorem on one geodesic under the first-jet hypotheses. The last maximum equals $1/4$ under the successive upper bounds and the strict final decrement. |
-| Contact comparison | [ABComparison](ABComparison.lean), [ABIteration](ABIteration.lean) | One-sided bound, choice of parameters, real frame estimate, testing the bilinear form on the difference of two directions, contraction and telescoping. |
-| Classical limit | [ABCompletion](ABCompletion.lean), [ABManifold](ABManifold.lean) | Smooth estimates imply compactness, classical solvability and the chart modulus at Dini exponent one. The manifold reduction uses the earlier Dini gradient estimate to bound the scale. The independent interpolation argument is in ABScaleFacts. |
-| Necessity | [ABSharp](ABSharp.lean), [ABSharpScales](ABSharpScales.lean), [ABSharpSeries](ABSharpSeries.lean), [ABSharpTrace](ABSharpTrace.lean) | Non-Dini divergence, a diagonal determinant identity, summation of the disjoint and overlapping increments, convergence, obstruction to any normalized classical solution, and divergence of the intrinsic trace and Hessian from a center lower bound. |
-| General upper moduli | [ABEffective](ABEffective.lean) | Effective modulus, concavity reduction and subdivision on a compact Riemannian manifold. |
+**Theorem B.** In complex dimension at least two, fix a positive size bound and a continuous concave modulus. On each fixed background, `MAKH.AB.theorem_B` proves that the following conditions are equivalent.
 
-The rows describe individual results. Some are independent checks and do not occur in the proof terms of the two entry points. In particular a conditional comparison theorem cannot construct the data required by its own hypotheses.
+1. The modulus satisfies the Dini condition.
+2. The smooth solutions have a uniform upper bound on the complex trace.
+3. The smooth solutions have a uniform real Hessian bound.
+4. Every datum in the class admits a classical solution.
 
-### Remaining geometric arguments
+When the integral diverges, [SharpSequence](ABBlowup.lean) gives a single sequence for any prescribed point. The smooth data converge uniformly within the class. The solutions have bounded first derivatives and values, their traces diverge at that point, and their Hessian norms diverge. The limiting datum admits no normalized classical solution. In the equivalences, smoothness of the datum follows from the equation by `smooth_data`.
 
-1. **SmoothComparison.** Starting with an actual smooth solution, construct the regularized auxiliary solutions by continuation. Establish the moving-frame identities and their error estimates, produce the tangent-bundle maximum and its lifted estimates, and instantiate the first-step and refinement hypotheses with these solutions. The library proves the consequences of the contact inequalities. The existence of comparison data for every large solution remains open in this formalization.
-2. **Cutoffs.** Construct the smooth potentials and log densities on each background. Verify positivity after rescaling, the center and axis identities, support and oscillation bounds, and the common first-derivative bound for the sequence. The criterion uses local hypotheses for the potentials, the annular terms and the remainders. The original flat-torus result with a trace cap is a separate theorem.
+## Definitions and geometric constructions
 
-### Reproduction
+[IsDataModulus and DiniAt](../MAKH/Modulus.lean) specify the radius, the modulus and the integral. The exponent in `DiniAt Ω R 1` is one. The [solution predicate](../MAKH/AlmostEquation.lean) includes the normalization, positivity and exterior-power equation. See also [TraceDensity](../MAKH/TwoPointTrace.lean) and [ReferenceBounds](../MAKH/AscoliApprox.lean).
 
-From the repository root with its pinned dependencies, run
+The earlier [comparison reduction](ABManifold.lean) and [sharpness reduction](ABCriterion.lean) remain intermediate results. Both geometric inputs are now proved from the background and data assumptions.
+
+| Part of the proof | Lean sources |
+|---|---|
+| Regularize the data, solve the auxiliary equations and compare consecutive scales | [Regularization](ABAUXRegularize.lean), [solvability](ABAUXSolve.lean), [chain](ABAUXChain.lean), [continuation](ABAUXEndpoint.lean) |
+| Control the moving frame and the largest eigenvalue, including multiplicities | [Uniform gauges](ABGaugeCover.lean), [spectral support](ABLLHessian.lean), [commutation](ABDetHigh.lean), [phase estimate](ABDetPhase.lean), [differential inequality](ABLLDiff.lean) |
+| Lift the contact point and estimate the horizontal second variation | [Unitary charts](ABUnitaryPatch.lean), [uniform patches](ABLiftPatch.lean), [mixed derivatives](ABLiftJet.lean), [stationarity](ABAUXStationary.lean), [lifted estimate](ABDetLiftEnd.lean), [horizontal estimate](ABLLHorizontal.lean) |
+| Construct the comparison, then pass to general Dini data | [Graph bounds](ABGraphBounds.lean), [comparison](ABAUXGraph.lean), [scaled classes](ABAUXScaled.lean), [classical limit](ABCompletion.lean), [Theorem A](ABTheorems.lean) |
+| Localize perturbations at a prescribed point on the fixed manifold | [Profiles](ABLocalProfile.lean), [rescaling](ABRescaleSeries.lean), [scale choices](ABScaleChoice.lean), [cutoffs](ABLocalCutoffs.lean), [first derivatives](ABLocalCOne.lean) |
+| Obtain divergence and exclude a classical solution for the limit | [Trace and Hessian](ABSharpTrace.lean), [construction and obstruction](ABBlowup.lean), [Theorem B](ABTheorems.lean) |
+
+In particular, `MAKH.AB.smooth_comparison` proves `SmoothComparison` and `MAKH.AB.build_cutoffs` constructs `Cutoffs`. The comparison for scaled moduli in Theorem A uses the same geometric proof via `Auxiliary.scaled_of_graph`.
+
+## Reproduction
+
+From the repository root, with the pinned dependencies installed, run
 
 ```sh
 lake build --wfail
 lake test --wfail
+lake env lean -j2 -DwarningAsError=true scripts/EndpointStatements.lean
 python3 scripts/check_endpoint.py
 python3 scripts/check_sections.py
 ```
 
-The [audit driver](../scripts/check_endpoint.py) checks module coverage and axiom dependencies of all the new declarations, including private and generated ones. It then [replays](../scripts/ReplayEndpoint.lean) the compiled endpoint modules in the Lean kernel against their imported dependencies. The generated logs go in `audit/`. A [short record](../Checks/DiniEndpoint.txt) is included here. The main build includes DiniEndpoint. The pre-existing test driver and 64 standalone calculations check the earlier results.
+The [tests](../Tests/DiniEndpoint.lean) apply both theorems directly and check for proof placeholders. The [audit](../scripts/check_endpoint.py) checks module coverage, axiom dependencies and paths from the final statements to the geometric proofs. The [kernel replay](../scripts/ReplayEndpoint.lean) starts with the imported base library and external dependencies and checks all endpoint declarations, including private and generated declarations. Detailed logs go in `audit/`. The 64 separate scalar checks concern the earlier manuscript.
 
-A successful run verifies the Lean declarations with their displayed hypotheses. It does not establish either geometric realization or certify every step of the accompanying paper.
+The verification covers the Lean statements and their proofs. The formal arguments can differ from the exposition, for example in the choice of local frames and the continuation argument. The correspondence between the mathematical text and the Lean definitions requires a separate reading.

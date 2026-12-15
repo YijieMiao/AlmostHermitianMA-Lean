@@ -2,6 +2,10 @@
 
 The [reproduction instructions](../VERIFICATION.md#reproduction) cover the main project and the four supplementary files.
 
+## Ordinary Dini data
+
+[Theorems A and B](../DiniEndpoint/ABTheorems.lean) have a [separate record](DiniEndpoint.txt) with the expanded types, axiom reports, dependency paths and kernel replay counts. The [proof guide](../DiniEndpoint/README.md#reproduction) gives the commands.
+
 ## Main project
 
 * [Dependency paths](paths.json) records 39 required paths from 11 entry points. Run `python3 scripts/check_axioms.py` followed by `python3 scripts/check_manuscript.py` after building the project. Compare `audit/manuscript.json` with `Checks/paths.json`.

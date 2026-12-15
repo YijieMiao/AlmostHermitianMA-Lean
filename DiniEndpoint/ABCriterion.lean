@@ -6,9 +6,8 @@ public import DiniEndpoint.ABSharpTrace
 /-!
 # Fixed-background criterion for a class of data
 
-This file joins the two independent reductions. The two geometric
-constructions are named hypotheses, one on either side of the threshold.
-They are not axioms. In particular neither hypothesis is a theorem here.
+This reduction separates the comparison argument from the localized
+construction. ABBlowup and ABTheorems supply the two inputs.
 -/
 
 @[expose] public section

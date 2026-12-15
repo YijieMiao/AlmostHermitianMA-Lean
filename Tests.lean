@@ -444,3 +444,4 @@ import Tests.WedgeInjective
 import Tests.WedgeOrientation
 import Tests.WedgePower
 import Tests.OneChart
+import Tests.DiniEndpoint

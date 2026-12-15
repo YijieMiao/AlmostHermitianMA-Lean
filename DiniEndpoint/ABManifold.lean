@@ -8,8 +8,8 @@ public import DiniEndpoint.ABCompletion
 /-!
 # Passage from the consecutive-scale comparison to classical solutions
 
-Theorems in this file are reductions. The production of the contact data
-from the auxiliary elliptic equations remains a mathematical hypothesis.
+This reduction uses the contact data constructed in ABGraphBounds
+and ABAUXScaled. ABTheorems applies it to the original data.
 The scale is allowed to depend on the smooth solution. No bound on its
 derivatives of order three or higher is used in taking the outer limit.
 -/

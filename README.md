@@ -4,7 +4,7 @@ Lean 4.36.0 formalization of the almost Hermitian Monge–Ampère estimates. The
 
 ## Ordinary Dini data
 
-The [DiniEndpoint library](DiniEndpoint/README.md) contains **partial formal proofs of Theorems A and B**. Its two main results are conditional on specific geometric constructions. The smooth auxiliary equations and their contact estimates remain to be realized in [SmoothComparison](DiniEndpoint/ABManifold.lean). The local non-Dini sequence still needs to be constructed in [Cutoffs](DiniEndpoint/ABCriterion.lean). The [verification record](Checks/DiniEndpoint.txt) covers the new library separately.
+[Theorems A and B](DiniEndpoint/ABTheorems.lean) establish the global estimates and classical solvability for ordinary Dini data without an a priori trace bound, and sharpness for continuous concave moduli on each fixed background in complex dimension at least two. The Lean proofs construct the auxiliary comparison and the localized counterexamples. See the [proof guide](DiniEndpoint/README.md), [statement tests](Tests/DiniEndpoint.lean) and [verification record](Checks/DiniEndpoint.txt).
 
 ## Estimates in the preceding manuscript
 

@@ -4,7 +4,7 @@
 Run after lake build --wfail. The kernel replay starts from the pinned
 base project and external libraries. It never preloads an endpoint module.
 """
-from collections import Counter
+from collections import Counter, defaultdict, deque
 import json
 from pathlib import Path
 import subprocess
@@ -13,7 +13,11 @@ root = Path(__file__).resolve().parents[1]
 prefix = "DiniEndpoint"
 modules = {prefix} | {f"{prefix}.{p.stem}" for p in (root / prefix).glob("*.lean")}
 allowed = {"propext", "Classical.choice", "Quot.sound"}
-main = {"MAKH.AB.theorem_A_of_comparison", "MAKH.AB.theorem_B_of_comparison_and_cutoffs",
+main = {"MAKH.AB.theorem_A", "MAKH.AB.theorem_B", "MAKH.AB.smooth_comparison",
+        "MAKH.AB.Auxiliary.graph_bounds", "MAKH.AB.build_cutoffs",
+        "MAKH.AB.theorem_B_nonDini", "MAKH.AB.theorem_B_necessity",
+        "MAKH.AB.uniform_gauge", "MAKH.AB.Lift.uniform_patch",
+        "MAKH.AB.theorem_A_of_comparison", "MAKH.AB.theorem_B_of_comparison_and_cutoffs",
         "MAKH.ABSharp.limiting_obstruction", "MAKH.ABSharp.trace_hessian_diverge"}
 audit = root / "audit"
 audit.mkdir(exist_ok=True)
@@ -27,6 +31,43 @@ def run(name, *args):
     if p.returncode:
         raise SystemExit(p.stdout[-3000:])
     return p.stdout.splitlines()
+
+
+def check_paths(rows):
+    """Require paths from the final theorems to the geometric proofs."""
+    targets = {
+        "MAKH.AB.theorem_A": (
+            "MAKH.AB.Auxiliary.graph_bounds", "MAKH.AB.Lift.uniform_patch",
+            "MAKH.AB.unitary_patch", "MAKH.AB.DiagonalGauge.lift_end",
+            "MAKH.AB.uniform_gauge", "MAKH.AB.Largest.weighted_support",
+            "MAKH.AB.DiagonalGauge.high_diff", "MAKH.AB.Auxiliary.solve",
+            "MAKH.AB.Auxiliary.chain_exists", "MAKH.AB.Auxiliary.endpoint",
+            "MAKH.AB.Auxiliary.Regime.path_decrease",
+            "MAKH.AB.Auxiliary.ComparisonPoint.contact_of_graph"),
+        "MAKH.AB.theorem_B": (
+            "MAKH.AB.smooth_comparison", "MAKH.AB.Auxiliary.graph_bounds",
+            "MAKH.AB.smooth_data", "MAKH.AB.build_cutoffs",
+            "MAKH.ABSharp.uniform_fields", "MAKH.ABSharp.choose_scales",
+            "MAKH.ABSharp.ChartErrors.cutoffs", "MAKH.ABSharp.limiting_obstruction",
+            "MAKH.ABSharp.trace_hessian_diverge", "MAKH.AB.theorem_B_nonDini"),
+    }
+    graph = defaultdict(set)
+    for row in rows:
+        graph[row["declaration"]].update(row["uses"])
+    for start, required in targets.items():
+        paths = {start: [start]}
+        queue = deque([start])
+        while queue:
+            name = queue.popleft()
+            for used in sorted(graph[name]):
+                if used in graph and used not in paths:
+                    paths[used] = paths[name] + [used]
+                    queue.append(used)
+        for end in required:
+            if end not in paths:
+                raise SystemExit(f"Missing dependency path from {start} to {end}")
+            print(" -> ".join(paths[end]))
+        print(f"Checked {len(required)} dependency paths from {start}")
 
 
 def check():
@@ -51,6 +92,7 @@ def check():
     for r in rows:
         if r["declaration"] in main:
             print(r["declaration"], sorted(r["axioms"]))
+    check_paths(rows)
     lines = run("endpoint-replay.log", "--run", "scripts/ReplayEndpoint.lean")
     replay = {}
     for line in lines:
