@@ -1,6 +1,19 @@
 # Sharp Dini estimates for the complex Monge–Ampère equation on compact almost Hermitian manifolds
 
-[Read the paper (PDF)](ma_dini_8.pdf) · [Browse the main statements](Paper/Numbered.lean)
+## Paper versions
+
+| Version | Paper | Lean 4 source | Verification |
+| --- | --- | --- | --- |
+| Original Hölder estimates | [arXiv:2612.22672v1](https://arxiv.org/abs/2612.22672v1) | [Tagged source](https://github.com/YijieMiao/AlmostHermitianMA-Lean/tree/arxiv-2612.22672-v1) (`fef60f4`) | [Proof guide](https://github.com/YijieMiao/AlmostHermitianMA-Lean/blob/arxiv-2612.22672-v1/VERIFICATION.md) · [64 supplementary checks](https://github.com/YijieMiao/AlmostHermitianMA-Lean/tree/arxiv-2612.22672-v1/SectionChecks) |
+| Sharp Dini estimates | [Manuscript (PDF)](ma_dini_8.pdf) | [Main statements](Paper/Numbered.lean) (`main`) | [Proof guide](VERIFICATION.md) |
+
+**Original paper.** In *A purely elliptic approach to global $C^{2,\alpha}$ estimates for the complex Monge–Ampère equation on compact almost Hermitian manifolds*, Theorem 1.1 gives the global Hölder estimate without an a priori Laplacian bound. For a log density with modulus $\Omega$, Theorem 1.2 gives a gradient bound if $\Omega$ is Dini and a real Hessian bound if $\sqrt{\Omega}$ is Dini. With a prescribed complex trace bound, Theorem 1.3 needs only the Dini condition on $\Omega$ for the Hessian estimate and proves sharpness on the flat torus for concave moduli.
+
+**Current manuscript.** Theorem 1.1 proves the real Hessian estimate under the Dini condition on $\Omega$ alone, without an a priori complex trace bound. For continuous concave moduli, Theorem 1.2 proves necessity on each fixed almost Hermitian background in complex dimension at least two. The Hölder estimate now appears as Corollary 1.4 and the prescribed trace result as Theorem 1.5.
+
+The results and build instructions below refer to `main`. To reproduce the original paper's checks, follow the [instructions at the tagged commit](https://github.com/YijieMiao/AlmostHermitianMA-Lean/tree/arxiv-2612.22672-v1#readme).
+
+## Current Lean project
 
 [Paper.lean](Paper.lean) imports the proof libraries. [Numbered.lean](Paper/Numbered.lean) gives the statements of the main results in the order of the paper. The source uses Lean 4.36.0, the Mathlib revision in [lakefile.toml](lakefile.toml) and the bundled [TauCeti](vendor/README.md) sources.
 
